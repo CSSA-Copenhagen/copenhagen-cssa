@@ -3,14 +3,22 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { TeamGrid } from "@/components/about/team-grid";
 import { departments } from "@/content/team";
 import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getAssociationProfile } from "@/content/association";
 import { site } from "@/content/site";
 import { ArrowUpRight } from "lucide-react";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
-  const t = await getDictionary(await getPageLocale(params));
-  return { title: t.nav.about };
+  const locale = await getPageLocale(params);
+  const t = await getDictionary(locale);
+  return pageMetadata({
+    locale,
+    copy: t,
+    path: "/about",
+    title: t.nav.about,
+    description: t.about.description,
+  });
 }
 export default async function AboutPage({ params }: Props) {
   const locale = await getPageLocale(params);

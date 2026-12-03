@@ -5,12 +5,20 @@ import { getGuideChapters, handbook } from "@/content/guide";
 import { CommunityGrid } from "@/components/contact/community-grid";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/config";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
-  const t = await getDictionary(await getPageLocale(params));
-  return { title: t.nav.guide };
+  const locale = await getPageLocale(params);
+  const t = await getDictionary(locale);
+  return pageMetadata({
+    locale,
+    copy: t,
+    path: "/guide",
+    title: t.nav.guide,
+    description: t.guide.description,
+  });
 }
 export default async function GuidePage({ params }: Props) {
   const locale = await getPageLocale(params);

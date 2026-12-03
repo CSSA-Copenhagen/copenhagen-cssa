@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/footer";
 import { site } from "@/content/site";
 import { locales, htmlLanguages } from "@/i18n/config";
 import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
+import { homeTitle } from "@/lib/seo";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -19,13 +20,14 @@ export async function generateMetadata({
   const locale = await getPageLocale(params);
   const t = await getDictionary(locale);
   return {
+    metadataBase: new URL(site.url),
     title: {
-      default: `${t.site.shortName} | ${site.abbreviation}`,
+      default: homeTitle(t),
       template: `%s | ${t.site.shortName}`,
     },
     description: t.site.description,
     applicationName: t.site.shortName,
-    robots: { index: false, follow: false },
+    robots: { index: true, follow: true },
   };
 }
 

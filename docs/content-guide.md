@@ -64,6 +64,7 @@ export const events: AssociationEvent[] = [
 - `slug` 必须唯一，建议使用小写英文字母、数字和短横线。对应 `/zh/events/your-event-slug`，英语、丹麦语版本分别以 `/en`、`/da` 开头。
 - `status` 为 `upcoming`（近期）或 `past`（往期）。
 - `publishedAt` 使用实际文章发布日期（如 `2026-10-01`），列表自动从新到旧排序；没有日期时保留 `null`，显示在最后。`date` 单独记录活动举办时间。
+- `startDate`（可选）填写供搜索引擎读取的活动开始时间，如 `2026-09-19T15:30:00+02:00`（丹麦夏令时 `+02:00`，冬令时 `+01:00`）；只知道日期时写 `2026-09-17`。`endDate` 同理。填写后详情页输出活动结构化数据，页面显示不变；没有明确举办时间的条目不填。
 - `sourceUrl` 填原文地址，详情页会显示原文入口；联系信息与招新内容分别维护在 `contact.ts` 与 `join.ts`，不录入活动列表。
 - `image: null` 会显示编号占位。
 - `registrationUrl: null` 会显示“报名信息待公布”。填入完整的 `https://...` 报名链接后，近期活动详情页显示报名按钮。
@@ -99,6 +100,8 @@ export const events: AssociationEvent[] = [
 
 ## 正式上线
 
-先填写真实成员资料，核对现有内容，并按实际情况更新近期活动。当前为草稿版本，`src/app/[locale]/layout.tsx` 的元数据设置了 `robots: { index: false, follow: false }`。内容确认后改为 `true`，允许搜索引擎收录；这不会限制访问权限。
+先填写真实成员资料，核对现有内容，并按实际情况更新近期活动。网站已允许搜索引擎收录：`src/app/[locale]/layout.tsx` 的元数据为 `robots: { index: true, follow: true }`。如需暂时停止收录，把两个值改回 `false`；这不会限制访问权限。
+
+正式域名在 `src/content/site.ts` 的 `url` 维护，`/sitemap.xml`、`/robots.txt`、canonical 与三语 hreflang 都由它生成，更换域名时只改这一处。新增页面时，把路径加入 `src/app/sitemap.ts` 的 `pagePaths`；活动详情页会自动进入 sitemap。各页面的搜索描述沿用页面顶部的介绍文案，无需单独维护。
 
 日常修改后执行 `npm run check`，检查通过再由维护者提交和推送代码。

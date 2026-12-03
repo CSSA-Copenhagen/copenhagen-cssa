@@ -3,6 +3,7 @@ export const site = {
   shortName: "哥本哈根CSSA",
   englishName: "Chinese Students & Scholars Association in Copenhagen",
   abbreviation: "CSSA-COPENHAGEN",
+  url: "https://www.cssa.dk",
   logo: "/images/cssa-logo.jpg",
   description: "哥本哈根学联官网：活动资讯、留学指南、社群与团队。",
   introduction:

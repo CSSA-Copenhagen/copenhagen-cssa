@@ -7,6 +7,8 @@ export interface AssociationEvent {
   status: EventStatus;
   category: string;
   date: string;
+  startDate?: string;
+  endDate?: string;
   location: string;
   summary: string;
   image: string | null;

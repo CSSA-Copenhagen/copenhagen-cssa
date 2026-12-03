@@ -4,12 +4,20 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { recruitment, getRecruitment } from "@/content/join";
 import { formatPublicationDate } from "@/lib/events";
 import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/config";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
-  const t = await getDictionary(await getPageLocale(params));
-  return { title: t.nav.join };
+  const locale = await getPageLocale(params);
+  const t = await getDictionary(locale);
+  return pageMetadata({
+    locale,
+    copy: t,
+    path: "/join",
+    title: t.nav.join,
+    description: t.join.description,
+  });
 }
 export default async function JoinPage({ params }: Props) {
   const locale = await getPageLocale(params);

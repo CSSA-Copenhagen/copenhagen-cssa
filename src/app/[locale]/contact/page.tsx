@@ -7,12 +7,20 @@ import { WechatContact } from "@/components/contact/wechat-contact";
 import { cooperation, social } from "@/content/contact";
 import { site } from "@/content/site";
 import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./contact.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
-  const t = await getDictionary(await getPageLocale(params));
-  return { title: t.nav.contact };
+  const locale = await getPageLocale(params);
+  const t = await getDictionary(locale);
+  return pageMetadata({
+    locale,
+    copy: t,
+    path: "/contact",
+    title: t.nav.contact,
+    description: t.contact.description,
+  });
 }
 export default async function ContactPage({ params }: Props) {
   const locale = await getPageLocale(params);

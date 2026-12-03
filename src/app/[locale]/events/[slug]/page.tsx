@@ -7,6 +7,8 @@ import { events, getEvents } from "@/content/events";
 import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { formatPublicationDate } from "@/lib/events";
+import { JsonLd } from "@/components/seo/json-ld";
+import { eventJsonLd, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -19,7 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getPageLocale(params);
   const t = await getDictionary(locale);
   const event = getEvents(locale).find((item) => item.slug === slug);
-  return { title: event?.title ?? t.events.missing };
+  if (!event) return { title: t.events.missing };
+  return pageMetadata({
+    locale,
+    copy: t,
+    path: `/events/${event.slug}`,
+    title: event.title,
+    description: event.summary,
+    image: event.image ? { url: event.image, alt: event.title } : undefined,
+  });
 }
 
 export default async function EventPage({ params }: Props) {
@@ -28,8 +38,10 @@ export default async function EventPage({ params }: Props) {
   const t = await getDictionary(locale);
   const event = getEvents(locale).find((item) => item.slug === slug);
   if (!event) notFound();
+  const jsonLd = eventJsonLd(locale, t, event);
   return (
     <article className="container section event-detail">
+      {jsonLd && <JsonLd data={jsonLd} />}
       <Link href={localePath(locale, "/events")} className="text-link back-link">
         <ArrowLeft size={16} aria-hidden="true" />
         {t.events.back}

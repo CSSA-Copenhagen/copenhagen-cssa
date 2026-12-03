@@ -4,12 +4,20 @@ import { PastHighlights } from "@/components/events/past-highlights";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getEvents } from "@/content/events";
 import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { AssociationUpdates } from "@/components/events/association-updates";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
-  const t = await getDictionary(await getPageLocale(params));
-  return { title: t.nav.events };
+  const locale = await getPageLocale(params);
+  const t = await getDictionary(locale);
+  return pageMetadata({
+    locale,
+    copy: t,
+    path: "/events",
+    title: t.nav.events,
+    description: t.events.description,
+  });
 }
 export default async function EventsPage({ params }: Props) {
   const locale = await getPageLocale(params);

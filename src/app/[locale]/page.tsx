@@ -10,8 +10,16 @@ import { getDictionary, getPageLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { getEvents } from "@/content/events";
 import { AssociationUpdates } from "@/components/events/association-updates";
+import { JsonLd } from "@/components/seo/json-ld";
+import { organizationJsonLd, pageMetadata } from "@/lib/seo";
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+type Props = { params: Promise<{ locale: string }> };
+export async function generateMetadata({ params }: Props) {
+  const locale = await getPageLocale(params);
+  const t = await getDictionary(locale);
+  return pageMetadata({ locale, copy: t, description: t.site.description });
+}
+export default async function HomePage({ params }: Props) {
   const locale = await getPageLocale(params);
   const t = await getDictionary(locale);
   const quickLinks = [
@@ -21,6 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ];
   return (
     <>
+      <JsonLd data={organizationJsonLd(locale, t)} />
       <Hero locale={locale} copy={t.home} />
       <div className="quick-links">
         <div className="container quick-links-inner">
