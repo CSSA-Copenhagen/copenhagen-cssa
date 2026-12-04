@@ -2,23 +2,23 @@
 
 ## 最常用的文件
 
-| 内容                                     | 文件                                                        |
-| ---------------------------------------- | ----------------------------------------------------------- |
-| 中文学联名称、介绍、公众号、首屏素材     | `src/content/site.ts`                                       |
-| 活动记录与详情                           | `src/content/events/<活动>/zh.md`、`en.md`、`da.md`         |
-| 学联动态（推送）                         | `src/content/updates/<动态>/zh.md`、`en.md`、`da.md`        |
-| 成员与部门                               | `src/content/team.ts`                                       |
-| 新生指南章节与正文                       | `src/content/guide.ts`、`src/content/guide-translations.ts` |
-| 社群管理员、外联部合作微信、小红书二维码 | `src/content/contact.ts`                                    |
-| 招新条件、流程、部门要求与报名表         | `src/content/join.ts`                                       |
-| 三语首页标题、导航与栏目文案             | `src/i18n/dictionaries/zh.ts`、`en.ts`、`da.ts`             |
-| 往期活动照片                             | `src/content/memories.ts`、`public/images/memories/`        |
-| 颜色、字号、间距与响应式规则             | `src/app/globals.css`                                       |
-| 网站文字标识                             | `src/components/layout/brand.tsx`                           |
+| 内容                                     | 文件                                                                   |
+| ---------------------------------------- | ---------------------------------------------------------------------- |
+| 中文学联名称、介绍、公众号、首屏素材     | `src/content/site.ts`                                                  |
+| 活动记录与详情                           | `src/content/events/<活动>/index.zh.md`、`index.en.md`、`index.da.md`  |
+| 学联动态（推送）                         | `src/content/updates/<动态>/index.zh.md`、`index.en.md`、`index.da.md` |
+| 成员与部门                               | `src/content/team.ts`                                                  |
+| 新生指南章节与正文                       | `src/content/guide.ts`、`src/content/guide-translations.ts`            |
+| 社群管理员、外联部合作微信、小红书二维码 | `src/content/contact.ts`                                               |
+| 招新条件、流程、部门要求与报名表         | `src/content/join.ts`                                                  |
+| 三语首页标题、导航与栏目文案             | `src/i18n/dictionaries/zh.ts`、`en.ts`、`da.ts`                        |
+| 往期活动照片                             | `src/content/memories.ts`、`public/images/memories/`                   |
+| 颜色、字号、间距与响应式规则             | `src/app/globals.css`                                                  |
+| 网站文字标识                             | `src/components/layout/brand.tsx`                                      |
 
 图片放在 `public/images/`，内容里写 `/images/文件名.jpg`，省略 `public`。优先使用本地图片，避免外部图片变更、失效或未经授权。
 
-活动和学联动态用 Markdown 文件维护，写法见下方「填写活动」与「招新与学联动态」；关于学联的详细介绍在 `src/content/association.ts` 维护。
+活动和学联动态用 Markdown 文件维护，写法见下方「填写活动」与「招新与学联动态」，也可以在「内容管理后台」中编辑；关于学联的详细介绍在 `src/content/association.ts` 维护。
 
 ## 填写成员
 
@@ -42,7 +42,7 @@ export const team: TeamMember[] = [
 
 每条活动是 `src/content/events/` 下的一个文件夹，文件夹名就是网址：`src/content/events/your-event-slug/` 对应 `/zh/events/your-event-slug`，英语、丹麦语版本分别以 `/en`、`/da` 开头。文件夹名不能重复，建议使用小写英文字母、数字和短横线。当前已录入 BII 参访、2026迎新会邀请函和 Buddy Program 2026 三条真实记录，均为往期。
 
-文件夹里放 `zh.md`（必需）、`en.md` 和 `da.md`。两行 `---` 之间是活动信息，下面是正文。`zh.md` 示例：
+文件夹里放 `index.zh.md`（必需）、`index.en.md` 和 `index.da.md`。两行 `---` 之间是活动信息，下面是正文。`index.zh.md` 示例：
 
 ```md
 ---
@@ -63,9 +63,9 @@ sourceUrl: https://mp.weixin.qq.com/s/实际文章链接
 第二段正文。
 ```
 
-`en.md`、`da.md` 只写需要翻译的 `title`、`category`、`summary`、`date`、`location`（有安排时加 `schedule`）和正文；状态、日期、图片和链接只写在 `zh.md`。没有 `en.md` 或 `da.md` 时，对应语言显示中文原文。
+`index.en.md`、`index.da.md` 只写需要翻译的 `title`、`category`、`summary`、`date`、`location`（有安排时加 `schedule`）和正文；状态、日期、图片和链接只写在 `index.zh.md`。没有 `index.en.md` 或 `index.da.md` 时，对应语言显示中文原文。
 
-- `title`、`category`、`summary`、`date`、`location` 必填，`zh.md` 还必须有 `status` 和 `number`；缺少时构建会报错并指出文件。
+- `title`、`category`、`summary`、`date`、`location` 必填，`index.zh.md` 还必须有 `status` 和 `number`；缺少时构建会报错并指出文件。
 - `status` 为 `upcoming`（近期）或 `past`（往期）。
 - `number` 是两位编号，加引号写成 `"04"`；没有封面图时显示在占位图上。
 - `publishedAt` 使用实际文章发布日期（如 `2026-10-01`），列表自动从新到旧排序；不填时显示在最后。`date` 单独记录活动举办时间。
@@ -95,7 +95,7 @@ schedule:
 
 招新公告及官方报名表地址、公告发布日期、截止日期在 `src/content/join.ts` 的 `recruitment` 更新。申请条件、流程与各部门要求分别维护中文、英语、丹麦语版本。截止时间按原文显示，未推断时区。招新截止后，应同步调整加入我们页面的报名入口与动态摘要，或替换为下一届信息。
 
-学联动态（招新公告、节日问候等推送）每条是 `src/content/updates/` 下的一个文件夹，放 `zh.md`（必需）、`en.md` 和 `da.md`，只填两行 `---` 之间的信息，不需要正文。动态按发布日期从新到旧展示。`zh.md` 示例：
+学联动态（招新公告、节日问候等推送）每条是 `src/content/updates/` 下的一个文件夹，放 `index.zh.md`（必需）、`index.en.md` 和 `index.da.md`，只填两行 `---` 之间的信息，不需要正文。动态按发布日期从新到旧展示。`index.zh.md` 示例：
 
 ```md
 ---
@@ -108,10 +108,21 @@ href: https://mp.weixin.qq.com/s/实际文章链接
 ---
 ```
 
-- `en.md`、`da.md` 只写 `title`、`summary`（招新卡片还有 `coverTitle`）；没有译文时显示中文原文。
+- `index.en.md`、`index.da.md` 只写 `title`、`summary`（招新卡片还有 `coverTitle`）；没有译文时显示中文原文。
 - `href` 写站内路径（如 `/join`）时链接到当前语言的对应页面；写 `https://` 开头的地址时作为原文在新窗口打开。
 - `imageShape` 为 `portrait`（竖版海报）、`landscape`（横图）或 `recruitment`（招新卡片，配合 `coverTitle` 显示封面文字）。
 - 招新动态的 `publishedAt` 与 `join.ts` 中的 `recruitment.publishedAt` 保持一致。招新、联系信息与节日祝福不进入活动列表。
+
+## 内容管理后台
+
+网站接入了 [Sveltia CMS](https://sveltiacms.app/)，可在浏览器中编辑活动与学联动态，三种语言在同一页面切换。后台页面与配置在 `public/admin/`，字段对应本文的录入规则；修改字段规则时同步更新 `public/admin/config.yml`。
+
+- 打开网站的 `/admin`（本地为 <http://127.0.0.1:3000/admin>）。
+- 登录方式一：选择 GitHub 登录并输入 GitHub 个人访问令牌（fine-grained token，仅授权本仓库，权限 Contents 读写）。保存后直接提交到 `config.yml` 中 `backend` 设定的仓库与分支，触发重新部署。
+- 登录方式二：本地运行 `npm run dev` 后，用 Chrome 或 Edge 打开后台，选择 Work with Local Repository 并选中项目文件夹，修改直接写入本地文件，由维护者检查和提交。
+- 新建条目时填写的 slug 就是文件夹名和网址，使用小写英文字母、数字和短横线。英语、丹麦语可在编辑页关闭，关闭后不生成对应文件，页面显示中文原文。
+- 上传的图片分别存入 `public/images/events/` 与 `public/images/updates/`，仍需在 `docs/content-sources.md` 或 `docs/assets.md` 记录来源。
+- 后台保存时会重写 YAML，文件中的注释不保留。
 
 ## 联系方式与二维码
 
@@ -129,7 +140,7 @@ href: https://mp.weixin.qq.com/s/实际文章链接
 
 网站支持 `/zh`（中文）、`/en`（英语）、`/da`（丹麦语）。通用文字在 `src/i18n/dictionaries/` 中维护，三份文案使用同一 TypeScript 类型，缺少字段时检查会报错。学联名称下方显示当前语言的组织全称。
 
-部门名称和职责在 `src/content/team.ts` 以 `zh`、`en`、`da` 三个字段维护，不包含人数。成员姓名不会自动翻译。活动与学联动态的英语、丹麦语内容写在各自文件夹的 `en.md`、`da.md` 中。没有译文时保留中文原文。
+部门名称和职责在 `src/content/team.ts` 以 `zh`、`en`、`da` 三个字段维护，不包含人数。成员姓名不会自动翻译。活动与学联动态的英语、丹麦语内容写在各自文件夹的 `index.en.md`、`index.da.md` 中。没有译文时保留中文原文。
 
 照片相册在 `src/content/memories.ts` 维护，标题、说明和图片替代文字在三语文案的 `gallery` 中同步修改。相册保留提供的原图，内嵌中文标注不改写，点击可查看完整图片。留学手册、招新原文及公众号名称保持原始内容，英语和丹麦语页面注明原文为中文。
 

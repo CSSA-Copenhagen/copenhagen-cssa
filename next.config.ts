@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
       { source: "/events/:slug", destination: "/zh/events/:slug", permanent: false },
     ];
   },
+  async rewrites() {
+    // Sveltia CMS admin page in public/admin/.
+    return [{ source: "/admin", destination: "/admin/index.html" }];
+  },
 };
 
 export default nextConfig;

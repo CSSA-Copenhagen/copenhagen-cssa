@@ -7,10 +7,11 @@ import { locales, type Locale } from "@/i18n/config";
 /**
  * Markdown content: one folder per item, one file per language.
  *
- *   src/content/<collection>/<slug>/zh.md   required, holds the shared fields
- *   src/content/<collection>/<slug>/en.md   optional, falls back to zh.md
- *   src/content/<collection>/<slug>/da.md   optional, falls back to zh.md
+ *   src/content/<collection>/<slug>/index.zh.md   required, holds the shared fields
+ *   src/content/<collection>/<slug>/index.en.md   optional, falls back to index.zh.md
+ *   src/content/<collection>/<slug>/index.da.md   optional, falls back to index.zh.md
  *
+ * This layout matches the Sveltia CMS config in public/admin/config.yml.
  * Files are read when the pages are built, so the site stays statically rendered.
  * The YAML header keeps dates such as `2026-09-18` as plain text.
  */
@@ -48,10 +49,10 @@ export function readCollection(collection: string): MarkdownItem[] {
     .map(({ name: slug }) => {
       const files: Partial<Record<Locale, MarkdownFile>> = {};
       for (const locale of locales) {
-        const file = path.join(root, slug, `${locale}.md`);
+        const file = path.join(root, slug, `index.${locale}.md`);
         if (fs.existsSync(file)) files[locale] = readFile(file);
       }
-      if (!files.zh) throw new Error(`src/content/${collection}/${slug}/zh.md is missing`);
+      if (!files.zh) throw new Error(`src/content/${collection}/${slug}/index.zh.md is missing`);
       return { slug, files: files as MarkdownItem["files"] };
     });
 }
