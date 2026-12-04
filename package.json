@@ -2,32 +2,32 @@
   "name": "copenhagen-cssa",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "next dev --hostname 127.0.0.1",
-    "build": "next build",
-    "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build",
+    "docs:dev": "vuepress dev src --host 127.0.0.1",
+    "docs:dev-clean": "vuepress dev src --host 127.0.0.1 --clean-cache --clean-temp",
+    "docs:build": "vuepress build src --clean-cache --clean-temp",
+    "typecheck": "tsc -p .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm typecheck && pnpm docs:build"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "prettier": "3.9.9",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.47",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-theme-plume": "1.0.0-rc.220"
   },
   "dependencies": {
-    "lucide-react": "^0.577.0",
-    "next": "16.3.8",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "eslint": "9.39.5",
-    "eslint-config-next": "16.3.8",
-    "prettier": "3.9.9",
-    "typescript": "5.9.3"
+    "chart.js": "^4.6.2",
+    "echarts": "^6.1.0",
+    "mermaid": "^12.4.1"
   }
 }

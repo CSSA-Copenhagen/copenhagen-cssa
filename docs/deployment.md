@@ -1,78 +1,84 @@
-# GitHub 私有仓库与 Vercel 部署
+# 构建与部署
 
-以下步骤由你自行操作。项目已包含 README、`.gitignore` 与依赖锁定文件。
+网站是纯静态站点，构建结果可以放到任何静态托管服务上（GitHub Pages、Cloudflare Pages、Netlify、自有服务器等），不依赖特定平台。以下步骤由你自行操作。
 
-## 1. 创建空的私有仓库
-
-登录 GitHub，打开 <https://github.com/new>。
-
-1. 选择你的个人账号或学联组织。
-2. 仓库名建议 `copenhagen-cssa`。
-3. Visibility 选择 **Private**。
-4. 不勾选初始化 README、`.gitignore` 或 License，本地已经有项目文件。
-5. 点击 Create repository，复制仓库地址。
-
-官方说明：<https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository>。
-
-## 2. 连接并上传本地项目
-
-在终端逐条执行。先将 URL 中的 `YOUR_USERNAME` 替换为 GitHub 用户名或组织名；如果仓库名不同，也一起修改。
+## 构建
 
 ```bash
-cd /Users/zsh/GITHUBPROJECTS/AIAI/cssacph
-
-git init
-git branch -M main
-
-git add .
-git status
-git commit -m "Initial website for Copenhagen CSSA"
-
-git remote add origin https://github.com/YOUR_USERNAME/copenhagen-cssa.git
-git push -u origin main
+pnpm install --frozen-lockfile
+pnpm check
 ```
 
-`git status` 用来确认提交内容。`node_modules`、`.next` 和本地环境文件已被忽略，视频与图片会随项目提交。
+`pnpm check` 依次执行格式检查、类型检查和构建，产物在 `src/.vuepress/dist/`。把这个目录的全部内容上传到托管服务的网站根目录即可。只想构建时执行 `pnpm docs:build`。
 
-如果 Git 提示身份未配置，为此仓库设置你的真实身份，再重新执行 commit：
+托管服务需要的设置：
+
+| 项目     | 值                                           |
+| -------- | -------------------------------------------- |
+| Node.js  | 22（见 `.nvmrc`）                            |
+| 安装命令 | `pnpm install --frozen-lockfile`             |
+| 构建命令 | `pnpm docs:build`                            |
+| 输出目录 | `src/.vuepress/dist`                         |
+| 网站路径 | 域名根路径 `/`（`config.ts` 中 `base: "/"`） |
+
+根路径 `/` 和旧的无语言前缀网址都由构建生成的静态跳转页处理，不需要在托管服务中配置重定向。404 页面是 `404.html`，多数静态托管会自动使用。
+
+## 示例：GitHub Pages
+
+1. 在仓库 Settings → Pages 中，Source 选择 **GitHub Actions**。
+2. 新建 `.github/workflows/deploy.yml`：
+
+   ```yaml
+   name: Deploy
+
+   on:
+     push:
+       branches: [main]
+
+   permissions:
+     contents: read
+     pages: write
+     id-token: write
+
+   jobs:
+     deploy:
+       runs-on: ubuntu-latest
+       environment:
+         name: github-pages
+         url: ${{ steps.deployment.outputs.page_url }}
+       steps:
+         - uses: actions/checkout@v7
+         - uses: pnpm/action-setup@v4
+         - uses: actions/setup-node@v7
+           with:
+             node-version-file: .nvmrc
+             cache: pnpm
+         - run: pnpm install --frozen-lockfile
+         - run: pnpm docs:build
+         - uses: actions/upload-pages-artifact@v4
+           with:
+             path: src/.vuepress/dist
+         - id: deployment
+           uses: actions/deploy-pages@v4
+   ```
+
+3. 使用自有域名（当前为 `https://www.cssa.dk`）时，在 Settings → Pages → Custom domain 填写域名，并按提示在域名服务商处添加 DNS 记录。
+
+GitHub Pages 文档：<https://docs.github.com/en/pages>。私有仓库能否使用 Pages 取决于账号套餐。
+
+## 以后更新内容
+
+在本地修改 `src/<语言>/` 下的 Markdown，`pnpm docs:dev` 预览满意后：
 
 ```bash
-git config user.name "你的名字"
-git config user.email "你的 GitHub 邮箱"
-```
-
-如 push 提示身份验证，请使用已配置的 GitHub 登录方式、GitHub CLI 或 SSH；GitHub HTTPS 不接受账号密码作为 Git 密码。不要把访问令牌放进项目文件或 remote URL。官方帮助：<https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github>。
-
-## 3. 在 Vercel 导入
-
-登录 <https://vercel.com/new>：
-
-1. 连接 GitHub，并授权访问刚才的私有仓库。
-2. 找到 `copenhagen-cssa`，点击 Import。
-3. Framework Preset 确认是 **Next.js**。
-4. Root Directory 使用项目根目录 `./`。
-5. 保留框架默认设置，Build Command 为 `npm run build`，Output Directory 无需手填；当前版本不需要环境变量。
-6. 在设置中选用 Node.js **22.x**，然后点击 Deploy。
-7. 构建完成后，打开 Vercel 提供的 `*.vercel.app` 地址。
-
-Vercel 原生支持 Next.js：<https://vercel.com/docs/frameworks/full-stack/nextjs>。
-GitHub 导入与权限说明：<https://vercel.com/docs/git/vercel-for-github>。
-
-个人私有仓库可以连接 Vercel。组织所有的私有仓库受 Vercel 套餐与团队权限限制，请按导入页提示选择适合学联的账号或团队。
-
-**仓库私有控制的是代码访问权限。网站访问权限由 Vercel 的 Deployment Protection 单独控制。** 希望官网公开访问时，在项目设置中检查 Production 部署的保护设置。
-
-官方访问保护说明：<https://vercel.com/docs/deployment-protection>。
-
-## 4. 以后更新内容
-
-在本地修改 `src/content/` 或页面，预览满意后：
-
-```bash
-npm run check
+pnpm check
 git add .
 git commit -m "Update website content"
 git push
 ```
 
-仓库与 Vercel 连接后，推送到生产分支会触发新部署。暂时使用 Vercel 域名即可，购买与配置自有域名可以之后再做。
+托管服务与仓库连接后，推送到 `main` 会触发新部署。
+
+## 更换域名
+
+只改 `src/.vuepress/data/site.ts` 的 `url`，sitemap、robots.txt、canonical、hreflang 与结构化数据会一起更新。

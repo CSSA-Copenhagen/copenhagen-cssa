@@ -1,107 +1,100 @@
 # 内容维护说明
 
+网站内容都是 Markdown 文件，按语言放在 `src/zh/`、`src/en/`、`src/da/`，三个目录的文件一一对应。改动一种语言时，同步修改另外两种；没有译文时保留中文原文。
+
 ## 最常用的文件
 
-| 内容                                     | 文件                                                        |
-| ---------------------------------------- | ----------------------------------------------------------- |
-| 中文学联名称、介绍、公众号、首屏素材     | `src/content/site.ts`                                       |
-| 活动记录与详情                           | `src/content/events.ts`                                     |
-| 成员与部门                               | `src/content/team.ts`                                       |
-| 新生指南章节与正文                       | `src/content/guide.ts`、`src/content/guide-translations.ts` |
-| 社群管理员、外联部合作微信、小红书二维码 | `src/content/contact.ts`                                    |
-| 招新条件、流程、部门要求与报名表         | `src/content/join.ts`                                       |
-| 三语首页标题、导航与栏目文案             | `src/i18n/dictionaries/zh.ts`、`en.ts`、`da.ts`             |
-| 往期活动照片                             | `src/content/memories.ts`、`public/images/memories/`        |
-| 颜色、字号、间距与响应式规则             | `src/app/globals.css`                                       |
-| 网站文字标识                             | `src/components/layout/brand.tsx`                           |
+| 内容                               | 文件                                              |
+| ---------------------------------- | ------------------------------------------------- |
+| 首页：首屏文案、学联动态、成员占位 | `src/<语言>/README.md`                            |
+| 关于学联、部门与团队               | `src/<语言>/about.md`                             |
+| 活动文章                           | `src/<语言>/events/*.md`                          |
+| 活动列表页的介绍文字               | `src/<语言>/events/README.md`                     |
+| 新生指南与留学手册入口             | `src/<语言>/guide.md`                             |
+| 招新条件、流程、部门要求与报名表   | `src/<语言>/join.md`                              |
+| 联系方式、二维码、社群管理员微信   | `src/<语言>/contact.md`                           |
+| 导航栏、页脚、404 与组件文案       | `src/.vuepress/data/i18n/zh.ts`、`en.ts`、`da.ts` |
+| 正式域名、logo、合作邮箱、首屏出处 | `src/.vuepress/data/site.ts`                      |
+| 品牌色与字体                       | `src/.vuepress/styles/theme.css`                  |
 
-图片放在 `public/images/`，内容里写 `/images/文件名.jpg`，省略 `public`。优先使用本地图片，避免外部图片变更、失效或未经授权。
+图片放在 `public/images/`，Markdown 里写 `/images/文件名.jpg`，省略 `public`。优先使用本地图片，避免外部图片变更、失效或未经授权。
 
-学联动态在 `src/content/updates.ts` 维护；关于学联的详细介绍在 `src/content/association.ts` 维护。
-
-## 填写成员
-
-编辑 `src/content/team.ts`，把当前生成的四个占位对象替换成实际数组。例如：
-
-```ts
-export const team: TeamMember[] = [
-  {
-    id: "member-1",
-    name: "实际姓名",
-    role: "实际职务",
-    university: "实际学校 / 专业",
-    photo: "/images/member-1.jpg",
-  },
-];
-```
-
-没有资料时保留 `null`，页面自动显示占位文字。建议人像图比例接近 4:5。部门名称与职责也在这个文件中。
+页面排版用 Plume 的 Markdown 扩展，常用的有 `::: card` / `:::: card-grid`（卡片）、`::: steps`（步骤）、`::: collapse`（折叠）、`::: info`（提示框）。容器嵌套时外层冒号更多；列表或段落后的 `:::` 结束标记前空一行。语法见 <https://theme-plume.vuejs.press/guide/markdown/>。
 
 ## 填写活动
 
-编辑 `src/content/events.ts`。当前已录入 BII 参访、2026迎新会邀请函和 Buddy Program 2026 三条真实记录，均为往期。新增活动可参照以下结构：
+在三个语言的 `events/` 目录各建一个同名文件，例如 `your-event-slug.md`。文件名就是网址：`/zh/events/your-event-slug/`，建议用小写英文字母、数字和短横线。
 
-```ts
-export const events: AssociationEvent[] = [
-  {
-    slug: "your-event-slug",
-    title: "实际活动名称",
-    number: "01",
-    status: "upcoming",
-    category: "实际分类",
-    date: "实际日期与时间（注明时区）",
-    location: "实际地点",
-    summary: "一句简短的活动介绍。",
-    image: "/images/your-event.jpg",
-    paragraphs: ["第一段正文。", "第二段正文。"],
-    registrationUrl: null,
-    publishedAt: "2026-10-01",
-    sourceUrl: "https://mp.weixin.qq.com/s/实际文章链接",
-  },
-];
+```md
+---
+title: 实际活动名称
+createTime: "2026-10-01"
+description: 一句简短的活动介绍。
+cover: /images/events/your-event.jpg
+tags:
+  - 实际分类
+event:
+  status: upcoming
+  date: 实际日期与时间
+  location: 实际地点
+  registrationUrl: https://...
+  startDate: "2026-10-10T14:00:00+02:00"
+---
+
+一句简短的活动介绍。
+
+<!-- more -->
+
+## 活动介绍
+
+第一段正文。
 ```
 
-- `slug` 必须唯一，建议使用小写英文字母、数字和短横线。对应 `/zh/events/your-event-slug`，英语、丹麦语版本分别以 `/en`、`/da` 开头。
-- `status` 为 `upcoming`（近期）或 `past`（往期）。
-- `publishedAt` 使用实际文章发布日期（如 `2026-10-01`），列表自动从新到旧排序；没有日期时保留 `null`，显示在最后。`date` 单独记录活动举办时间。
-- `startDate`（可选）填写供搜索引擎读取的活动开始时间，如 `2026-09-19T15:30:00+02:00`（丹麦夏令时 `+02:00`，冬令时 `+01:00`）；只知道日期时写 `2026-09-17`。`endDate` 同理。填写后详情页输出活动结构化数据，页面显示不变；没有明确举办时间的条目不填。
-- `sourceUrl` 填原文地址，详情页会显示原文入口；联系信息与招新内容分别维护在 `contact.ts` 与 `join.ts`，不录入活动列表。
-- `image: null` 会显示编号占位。
-- `registrationUrl: null` 会显示“报名信息待公布”。填入完整的 `https://...` 报名链接后，近期活动详情页显示报名按钮。
-- 修改活动后重新构建或推送到已连接 Vercel 的仓库，静态详情页会更新。
-
-活动可以增加 `schedule`（时间与说明数组）及 `gallery`（图片地址、宽、高数组）。三语活动安排分别放入 `translations.en.schedule` 和 `translations.da.schedule`。`galleryIsChinese: true` 会在原始海报前显示中文素材说明。往期活动不显示报名按钮。
+- `createTime` 填实际文章发布日期，活动卡片与列表按它从新到旧排序。加引号，避免被识别成日期对象。
+- `description` 用于活动卡片摘要和搜索引擎描述；`<!-- more -->` 之前的正文是摘要。
+- `cover` 是卡片与文章封面，不填时卡片显示纯色占位。
+- `tags` 第一项显示为卡片上的分类。
+- `event.status` 为 `upcoming`（近期）或 `past`（往期），决定卡片筛选和信息框里的报名状态。
+- `event.date`、`event.location` 显示在卡片和文章顶部的“活动信息”框中，无需在正文重复。
+- `event.registrationUrl` 只在近期活动中显示为报名链接；不填时显示“报名信息待公布”。往期活动显示“活动已结束”。
+- `event.startDate`、`event.endDate`（可选）供搜索引擎读取，如 `2026-09-19T15:30:00+02:00`（丹麦夏令时 `+02:00`，冬令时 `+01:00`）；只知道日期时写 `2026-09-17`。没有明确举办时间不填。
+- 活动安排写成列表，原文海报等图片直接用 Markdown 图片语法，原文链接放在正文末尾。
 
 ## 招新与学联动态
 
-招新公告及官方报名表地址、公告发布日期、截止日期在 `src/content/join.ts` 的 `recruitment` 更新。申请条件、流程与各部门要求分别维护中文、英语、丹麦语版本。截止时间按原文显示，未推断时区。招新截止后，应同步调整加入我们页面的报名入口与动态摘要，或替换为下一届信息。
+招新公告、报名表地址、发布日期与截止日期在 `join.md` 的招新卡片中更新。截止时间按原文显示，不推断时区。招新截止后，同步调整加入我们页面的报名入口与首页“学联动态”中的招新卡片，或替换为下一届信息。
 
-`src/content/updates.ts` 保存招新与节日问候，按发布日期从新到旧展示。站内页面使用 `external: false`，原文入口使用 `external: true`。招新、联系信息与节日祝福不进入活动列表。
+首页的“学联动态”是 `README.md` 中的卡片，按发布日期从新到旧手动排列。招新、联系信息与节日祝福不进入活动列表。
 
 ## 联系方式与二维码
 
-公众号搜索名称在 `src/content/site.ts` 的 `wechatName` 更新。官方 logo 在 `logo` 更新；浏览器图标对应 `src/app/[locale]/icon.jpg`。
+微信号用组件显示，读者可以一键复制：
 
-当前联系页使用公众号搜索名称、微信公众号二维码、小红书完整二维码、合作邮箱与真实社群管理员微信。公众号二维码和邮箱在 `src/content/site.ts` 的 `wechatQr`、`email` 更新。社群、外联部联系方式及小红书图片在 `src/content/contact.ts` 更新。二维码应使用清晰、带白色留边的原图，注意区分微信与小红书。
+```md
+<WechatCopy value="微信号" />
+<WechatCopy value="哥本哈根CSSA" label="公众号名称" />
+```
 
-留学手册入口和章节导览在 `src/content/guide.ts` 更新，手册共建菜单路径也在这个文件。
+公众号二维码、小红书二维码、合作邮箱与社群管理员微信在 `contact.md` 更新，社群管理员微信同时出现在 `guide.md`。二维码应使用清晰、带白色留边的原图，注意区分微信与小红书。logo 与浏览器图标对应 `site.ts` 的 `logo`。
+
+## 填写成员
+
+成员卡片在 `about.md` 和首页 `README.md` 的“学联团队”卡片组中。没有资料时保留“姓名待补充”等占位文字，部门不写人数。
 
 ## 首屏影像
 
-首屏与整体设计已定版，未经用户明确要求不替换。当前使用本地 `public/videos/nyhavn.mp4` 与 `public/images/nyhavn-poster.jpg`。如用户明确要求替换成学联自有影像，再同步更新 `site.hero` 的出处。视频建议静音、约 10 秒、H.264 MP4，使用匹配的静态封面。
+首屏与整体设计已定版，未经用户明确要求不替换。首页 `README.md` 的 `HomeVideoBanner` 区块使用本地 `public/videos/nyhavn.mp4`（`video`）与 `public/images/nyhavn-poster.jpg`（`banner`，同时是封面与视频加载失败时的背景）。视频静音循环，系统开启“减少动态效果”时不播放。如用户明确要求替换成学联自有影像，同步更新 `site.ts` 中 `hero` 的出处（页脚署名）。视频建议静音、约 10 秒、H.264 MP4，使用匹配的静态封面。
 
-## 语言与部门
+## 语言
 
-网站支持 `/zh`（中文）、`/en`（英语）、`/da`（丹麦语）。通用文字在 `src/i18n/dictionaries/` 中维护，三份文案使用同一 TypeScript 类型，缺少字段时检查会报错。学联名称下方显示当前语言的组织全称。
+网站支持 `/zh`（中文）、`/en`（英语）、`/da`（丹麦语）。导航栏、页脚与组件文案在 `src/.vuepress/data/i18n/` 维护，三份文案使用同一 TypeScript 类型，缺少字段时 `pnpm check` 会报错。Plume 没有内置丹麦语界面文字，相关标签在 `plume.config.ts` 中补充。
 
-部门名称和职责在 `src/content/team.ts` 以 `zh`、`en`、`da` 三个字段维护，不包含人数。成员姓名不会自动翻译。活动中文资料使用原有字段；英语、丹麦语正文可在活动对象的 `translations.en`、`translations.da` 中分别填写 `title`、`category`、`date`、`location`、`summary` 和 `paragraphs`。没有译文时保留中文原文。
+照片相册保留提供的原图，内嵌中文标注不改写。留学手册、招新原文及公众号名称保持原始内容，英语和丹麦语页面注明原文为中文。
 
-照片相册在 `src/content/memories.ts` 维护，标题、说明和图片替代文字在三语文案的 `gallery` 中同步修改。相册保留提供的原图，内嵌中文标注不改写，点击可查看完整图片。留学手册、招新原文及公众号名称保持原始内容，英语和丹麦语页面注明原文为中文。
+## 搜索引擎
 
-## 正式上线
+正式域名在 `src/.vuepress/data/site.ts` 的 `url` 维护，`/sitemap.xml`、`/robots.txt`、canonical 与三语 hreflang 都由它生成，更换域名时只改这一处。新增页面会自动进入 sitemap。各页面的搜索描述是 frontmatter 的 `description`。
 
-先填写真实成员资料，核对现有内容，并按实际情况更新近期活动。网站已允许搜索引擎收录：`src/app/[locale]/layout.tsx` 的元数据为 `robots: { index: true, follow: true }`。如需暂时停止收录，把两个值改回 `false`；这不会限制访问权限。
+旧网址（`/about`、`/events/<slug>` 等不带语言前缀的路径）在构建时生成跳转页，指向中文页面。
 
-正式域名在 `src/content/site.ts` 的 `url` 维护，`/sitemap.xml`、`/robots.txt`、canonical 与三语 hreflang 都由它生成，更换域名时只改这一处。新增页面时，把路径加入 `src/app/sitemap.ts` 的 `pagePaths`；活动详情页会自动进入 sitemap。各页面的搜索描述沿用页面顶部的介绍文案，无需单独维护。
-
-日常修改后执行 `npm run check`，检查通过再由维护者提交和推送代码。
+日常修改后执行 `pnpm check`，检查通过再由维护者提交和推送代码。

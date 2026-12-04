@@ -1,0 +1,17 @@
+shamefullyHoist: true
+allowBuilds:
+  esbuild: true
+peerDependencyRules:
+  allowedVersions:
+    # vuepress-theme-plume requires katex ^0.19, while @vuepress/plugin-markdown-math still declares ^0.16 || ^0.18
+    "@vuepress/plugin-markdown-math>katex": "0.19"
+    # @mdit/* plugins declare markdown-it ^15, but VuePress and @mdit-vue still depend on markdown-it 14
+    markdown-it: "14"
+# Link the theme's agent skills into .agents/skills and .claude/skills (ignored by Git).
+permissions:
+  vuepress-theme-plume:
+    skills: [vuepress-plume-config, vuepress-plume-markdown]
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills

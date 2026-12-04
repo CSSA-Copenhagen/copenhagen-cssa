@@ -1,10 +1,9 @@
 node_modules/
-.next/
-out/
-.vercel/
+src/.vuepress/.cache/
+src/.vuepress/.temp/
+src/.vuepress/dist/
 .env*
 !.env.example
 *.tsbuildinfo
-next-env.d.ts
 .DS_Store
-npm-debug.log*
+pnpm-debug.log*
