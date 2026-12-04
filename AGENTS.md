@@ -36,7 +36,7 @@ pnpm check                      # format:check + typecheck + docs:build，CI 同
 | `src/.vuepress/components/`        | `HomeVideoBanner`（首页视频）、`EventCards`（活动卡片与筛选）、`EventInfo`（活动信息框）、`WechatCopy`（微信号复制） |
 | `src/.vuepress/plugins/cssa.ts`    | 按文件路径生成网址、活动数据传给客户端、结构化数据、旧路径跳转页                                                     |
 | `src/.vuepress/data/`              | 站点信息（`site.ts`，含正式域名）、语言列表、配置与组件用到的三语词条（`i18n/`）                                     |
-| `public/images/`、`public/videos/` | 本地素材，Markdown 中引用为 `/images/...`，不写 `public`                                                             |
+| `public/images/`、`public/videos/` | 本地素材，正文图片用相对 Markdown 文件的路径（`../../public/images/...`），frontmatter 中写 `/images/...`            |
 | `docs/`                            | `content-guide.md` 内容维护、`content-sources.md` 资料来源、`assets.md` 素材授权、`deployment.md` 部署               |
 
 ## 编码约定

@@ -59,7 +59,7 @@ Rekruttering og foreningsnyt, nyeste først.
 
 :::: card-grid
 ::: card title="Bliv en del af CSSA's team i 2026"
-![Bliv en del af CSSA's team i 2026](/images/updates/recruitment-2026.webp)
+![Bliv en del af CSSA's team i 2026](../../public/images/updates/recruitment-2026.webp)
 
 2. oktober 2026
 
@@ -70,7 +70,7 @@ Søg én eller flere af vores fire afdelinger. Læs om opgaver, krav og samtalef
 :::
 
 ::: card title="Glædelig midtefterårsfestival fra CSSA"
-![Glædelig midtefterårsfestival fra CSSA](/images/updates/mid-autumn-2026.webp)
+![Glædelig midtefterårsfestival fra CSSA](../../public/images/updates/mid-autumn-2026.webp)
 
 25. september 2026
 
@@ -107,14 +107,14 @@ Kultur, sport, faglig udveksling og velkomst til nye studerende.
 
 :::: card-grid
 ::: card title="Kultur og sport"
-![CSSA Københavns billedsamling med kor, vandreture, kinesisk nytår, dragebådsfestival, basketball og bordtennis](/images/memories/culture-sports.png)
+![CSSA Københavns billedsamling med kor, vandreture, kinesisk nytår, dragebådsfestival, basketball og bordtennis](../../public/images/memories/culture-sports.png)
 
 Korkonkurrence, vandreture, kinesisk nytår, dragebådsfestival samt basketball- og bordtenniskampe.
 
 :::
 
 ::: card title="Faglig udveksling og støtte til studerende"
-![CSSA Københavns billedsamling med faglige samtaler, karriereoplæg, virksomhedsbesøg og velkomst til nye studerende](/images/memories/academic-welcome.png)
+![CSSA Københavns billedsamling med faglige samtaler, karriereoplæg, virksomhedsbesøg og velkomst til nye studerende](../../public/images/memories/academic-welcome.png)
 
 Faglige samtaler, oplæg om karriere og sikkerhed, besøg på BioInnovation Institute og velkomst til nye studerende.
 

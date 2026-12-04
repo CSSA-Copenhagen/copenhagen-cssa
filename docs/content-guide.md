@@ -17,7 +17,7 @@
 | 正式域名、logo、合作邮箱、首屏出处 | `src/.vuepress/data/site.ts`                      |
 | 品牌色与字体                       | `src/.vuepress/styles/theme.css`                  |
 
-图片放在 `public/images/`，Markdown 里写 `/images/文件名.jpg`，省略 `public`。优先使用本地图片，避免外部图片变更、失效或未经授权。
+图片放在 `public/images/`。正文图片用相对 Markdown 文件的路径，如 `src/zh/README.md` 写 `../../public/images/文件名.jpg`、`src/zh/events/*.md` 写 `../../../public/images/文件名.jpg`，构建时会自动适配部署路径；frontmatter 的 `cover`、`banner`、`video` 仍写 `/images/...`、`/videos/...`，由组件处理。优先使用本地图片，避免外部图片变更、失效或未经授权。
 
 页面排版用 Plume 的 Markdown 扩展，常用的有 `::: card` / `:::: card-grid`（卡片）、`::: steps`（步骤）、`::: collapse`（折叠）、`::: info`（提示框）。容器嵌套时外层冒号更多；列表或段落后的 `:::` 结束标记前空一行。语法见 <https://theme-plume.vuejs.press/guide/markdown/>。
 
@@ -80,7 +80,7 @@ event:
 二维码由 Plume 的 `@[qrcode]` 语法在页面中生成，括号内是二维码对应的链接，颜色用各平台的绿色与红色：
 
 ```md
-@[qrcode width="190px" align="center" dark="#005313ff" logo="/images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
+@[qrcode width="190px" align="center" dark="#005313ff" logo="../../images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
 @[qrcode width="190px" align="center" dark="#ff2442ff"](http://xhslink.com/Y0Wu3C)
 ```
 

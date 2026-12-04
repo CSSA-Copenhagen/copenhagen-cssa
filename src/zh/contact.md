@@ -44,7 +44,7 @@ config:
 ::: card title="微信公众号"
 在微信中搜索公众号，关注活动与生活资讯。
 
-@[qrcode width="190px" align="center" dark="#005313ff" logo="/images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
+@[qrcode width="190px" align="center" dark="#005313ff" logo="../../images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
 
 <WechatCopy value="哥本哈根CSSA" label="公众号名称" />
 
@@ -53,7 +53,7 @@ config:
 ::: card title="小红书"
 扫描二维码，在小红书关注学联。
 
-@[qrcode width="190px" align="center" dark="#ff2442ff" logo="/images/cssa-logo.jpg"](http://xhslink.com/Y0Wu3C)
+@[qrcode width="190px" align="center" dark="#ff2442ff" logo="../../images/cssa-logo.jpg"](http://xhslink.com/Y0Wu3C)
 
 <WechatCopy value="CSSA_COPENHAGEN" label="小红书号" />
 

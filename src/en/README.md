@@ -59,7 +59,7 @@ Recruitment and association news, newest first.
 
 :::: card-grid
 ::: card title="Join the CSSA team in 2026"
-![Join the CSSA team in 2026](/images/updates/recruitment-2026.webp)
+![Join the CSSA team in 2026](../../public/images/updates/recruitment-2026.webp)
 
 2 October 2026
 
@@ -70,7 +70,7 @@ Apply to one or more of our four departments. Read the responsibilities, eligibi
 :::
 
 ::: card title="Happy Mid-Autumn Festival from CSSA"
-![Happy Mid-Autumn Festival from CSSA](/images/updates/mid-autumn-2026.webp)
+![Happy Mid-Autumn Festival from CSSA](../../public/images/updates/mid-autumn-2026.webp)
 
 25 September 2026
 
@@ -107,14 +107,14 @@ Culture, sport, academic exchange and welcoming new students.
 
 :::: card-grid
 ::: card title="Culture and sport"
-![Copenhagen CSSA collage of choir, hiking, Lunar New Year, Dragon Boat Festival, basketball and table tennis events](/images/memories/culture-sports.png)
+![Copenhagen CSSA collage of choir, hiking, Lunar New Year, Dragon Boat Festival, basketball and table tennis events](../../public/images/memories/culture-sports.png)
 
 Choir competitions, hiking, Lunar New Year celebrations, the Dragon Boat Festival, and basketball and table tennis matches.
 
 :::
 
 ::: card title="Academic exchange and student support"
-![Copenhagen CSSA collage of academic discussions, career talks, an institute visit and a welcome event](/images/memories/academic-welcome.png)
+![Copenhagen CSSA collage of academic discussions, career talks, an institute visit and a welcome event](../../public/images/memories/academic-welcome.png)
 
 Academic discussions, career and safety talks, a visit to the BioInnovation Institute, and a welcome event for new students.
 

@@ -59,7 +59,7 @@ config:
 
 :::: card-grid
 ::: card title="2026 哥哈学联招新"
-![2026 哥哈学联招新](/images/updates/recruitment-2026.webp)
+![2026 哥哈学联招新](../../public/images/updates/recruitment-2026.webp)
 
 2026年10月2日
 
@@ -70,7 +70,7 @@ config:
 :::
 
 ::: card title="哥哈学联祝您中秋快乐！"
-![哥哈学联祝您中秋快乐！](/images/updates/mid-autumn-2026.webp)
+![哥哈学联祝您中秋快乐！](../../public/images/updates/mid-autumn-2026.webp)
 
 2026年9月25日
 
@@ -107,14 +107,14 @@ config:
 
 :::: card-grid
 ::: card title="文化与体育"
-![哥本哈根学联合唱、徒步、春节、龙舟、篮球和乒乓球活动照片合集](/images/memories/culture-sports.png)
+![哥本哈根学联合唱、徒步、春节、龙舟、篮球和乒乓球活动照片合集](../../public/images/memories/culture-sports.png)
 
 合唱比赛、户外 Hiking、新春游园会、龙舟节，以及篮球与乒乓球友谊赛。
 
 :::
 
 ::: card title="学术交流与新生支持"
-![哥本哈根学联学术沙龙、职业宣讲、参观交流和新生迎新会照片合集](/images/memories/academic-welcome.png)
+![哥本哈根学联学术沙龙、职业宣讲、参观交流和新生迎新会照片合集](../../public/images/memories/academic-welcome.png)
 
 学术沙龙、职业发展与安全宣讲、BioInnovation Institute 参观交流，以及新生迎新会。
 

@@ -44,7 +44,7 @@ Please state the purpose of your request when adding us on WeChat.
 ::: card title="WeChat official account"
 Search for the account name in WeChat for events and student life updates.
 
-@[qrcode width="190px" align="center" dark="#005313ff" logo="/images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
+@[qrcode width="190px" align="center" dark="#005313ff" logo="../../images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
 
 <WechatCopy value="哥本哈根CSSA" label="Account name" />
 

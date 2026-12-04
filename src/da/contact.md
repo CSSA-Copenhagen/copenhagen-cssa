@@ -44,7 +44,7 @@ Angiv venligst formålet med din henvendelse, når du tilføjer os på WeChat.
 ::: card title="Officiel WeChat-konto"
 Søg efter kontonavnet i WeChat for nyt om aktiviteter og studieliv.
 
-@[qrcode width="190px" align="center" dark="#005313ff" logo="/images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
+@[qrcode width="190px" align="center" dark="#005313ff" logo="../../images/cssa-logo.jpg"](http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp)
 
 <WechatCopy value="哥本哈根CSSA" label="Kontonavn" />
 
