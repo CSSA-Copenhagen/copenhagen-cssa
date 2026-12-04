@@ -1,0 +1,324 @@
+name: Check and Deploy
+
+on:
+  # Deploy when changes are pushed to main
+  push:
+    branches: [main]
+  # Allow manual deployment
+  workflow_dispatch:
+
+# Use minimal read for contents and give Pages and id-token write permissions
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  check-version:
+    name: Check template version
+    runs-on: ubuntu-latest
+    outputs:
+      is_latest: ${{ steps.check.outputs.is_latest }}
+      needs_update: ${{ steps.check.outputs.needs_update }}
+      new_version: ${{ steps.check.outputs.new_version }}
+      current_version: ${{ steps.check.outputs.current_version }}
+      sources_unavailable: ${{ steps.check.outputs.sources_unavailable }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check for updates
+        id: check
+        run: |
+          CURRENT_VERSION=$(jq -r '.devDependencies["vuepress-theme-plume"]' package.json)
+          echo "current_version=$CURRENT_VERSION" >> "$GITHUB_OUTPUT"
+
+          GITHUB_METADATA=$(curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            https://api.github.com/repos/pengzhanbo/vuepress-theme-plume/releases/latest || true)
+          NPM_METADATA=$(curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors \
+            https://registry.npmjs.org/vuepress-theme-plume/latest || true)
+
+          GITHUB_VERSION=$(jq -r '.tag_name // empty' <<< "$GITHUB_METADATA")
+          NPM_VERSION=$(jq -r '.version // empty' <<< "$NPM_METADATA")
+          TARGET_VERSION=$(node .github/scripts/latest-semver.mjs "$GITHUB_VERSION" "$NPM_VERSION")
+          NEWEST_VERSION=$(node .github/scripts/latest-semver.mjs "$CURRENT_VERSION" "$TARGET_VERSION")
+
+          echo "Latest GitHub version: ${GITHUB_VERSION:-unavailable}"
+          echo "Latest npm version: ${NPM_VERSION:-unavailable}"
+          echo "Selected target version: ${TARGET_VERSION:-unavailable}"
+          echo "Current version: $CURRENT_VERSION"
+
+          if [ -z "$TARGET_VERSION" ]; then
+            echo "needs_update=false" >> "$GITHUB_OUTPUT"
+            echo "is_latest=true" >> "$GITHUB_OUTPUT"
+            echo "sources_unavailable=true" >> "$GITHUB_OUTPUT"
+            echo "Failed to query both release sources; skip dependency update and continue with deployment"
+            exit 0
+          fi
+
+          # Update only when the newer of the GitHub/npm versions is also newer than the current one, to avoid downgrades
+          if [ "$TARGET_VERSION" = "$NEWEST_VERSION" ] && [ "$TARGET_VERSION" != "$CURRENT_VERSION" ]; then
+            echo "needs_update=true" >> "$GITHUB_OUTPUT"
+            echo "is_latest=false" >> "$GITHUB_OUTPUT"
+            echo "new_version=$TARGET_VERSION" >> "$GITHUB_OUTPUT"
+            echo "Version outdated: $CURRENT_VERSION -> $TARGET_VERSION (will update, skip deployment)"
+          else
+            echo "needs_update=false" >> "$GITHUB_OUTPUT"
+            echo "is_latest=true" >> "$GITHUB_OUTPUT"
+            echo "Version is up to date (will proceed with deployment)"
+          fi
+
+  update-dependencies:
+    name: Update template dependencies
+    runs-on: ubuntu-latest
+    needs: check-version
+    if: needs.check-version.outputs.needs_update == 'true'
+    outputs:
+      changes_committed: ${{ steps.commit.outputs.changes_committed }}
+      install_outcome: ${{ steps.install.outcome }}
+      update_outcome: ${{ steps.update.outcome }}
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        id: install
+        continue-on-error: true
+        run: pnpm install --frozen-lockfile
+
+      - name: Update dependencies
+        id: update
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: pnpm dlx vp-update
+
+      - name: Commit and push changes
+        id: commit
+        if: always()
+        env:
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          UPDATE_OUTCOME: ${{ steps.update.outcome }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$INSTALL_OUTCOME" != "success" ] || [ "$UPDATE_OUTCOME" != "success" ]; then
+            echo "changes_committed=false" >> "$GITHUB_OUTPUT"
+            echo "Dependency update failed; skip commit and continue with Pages build."
+            exit 0
+          fi
+
+          git config --local user.email 'github-actions[bot]@users.noreply.github.com'
+          git config --local user.name 'github-actions[bot]'
+          git add package.json pnpm-lock.yaml
+
+          if git diff --cached --quiet; then
+            echo "changes_committed=false" >> "$GITHUB_OUTPUT"
+            echo "No dependency changes to commit; continue with Pages build."
+            exit 0
+          fi
+
+          git commit -m "chore(deps): update template to \`${{ needs.check-version.outputs.new_version }}\`"
+          git push
+          echo "changes_committed=true" >> "$GITHUB_OUTPUT"
+          # A push made with GITHUB_TOKEN does not start another workflow, so deploy the new commit explicitly
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
+
+  build:
+    name: Check site and upload pages artifact
+    runs-on: ubuntu-latest
+    needs: [check-version, update-dependencies]
+    if: >-
+      always() &&
+      needs.check-version.result == 'success' &&
+      (needs.check-version.outputs.is_latest == 'true' ||
+      (needs.update-dependencies.result == 'success' &&
+      needs.update-dependencies.outputs.changes_committed == 'false'))
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Keep the full history so page update times are correct
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Format check, type check and VuePress build
+      - name: Check and build site
+        env:
+          NODE_OPTIONS: --max_old_space_size=8192
+        run: pnpm check
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: src/.vuepress/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: [check-version, build]
+    if: always() && needs.build.result == 'success'
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  notify:
+    name: Notify deployment result
+    needs: [check-version, update-dependencies, build, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Send ServerChan push
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          CHECK_RESULT: ${{ needs.check-version.result }}
+          UPDATE_RESULT: ${{ needs.update-dependencies.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          SOURCES_UNAVAILABLE: ${{ needs.check-version.outputs.sources_unavailable }}
+          CURRENT_VERSION: ${{ needs.check-version.outputs.current_version }}
+          NEW_VERSION: ${{ needs.check-version.outputs.new_version }}
+          INSTALL_OUTCOME: ${{ needs.update-dependencies.outputs.install_outcome }}
+          DEP_UPDATE_OUTCOME: ${{ needs.update-dependencies.outputs.update_outcome }}
+          CHANGES_COMMITTED: ${{ needs.update-dependencies.outputs.changes_committed }}
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # The push is best effort: a missing or wrong key, or a failed push, only adds a warning annotation
+          warn() {
+            echo "::warning title=$1::$2"
+            exit 0
+          }
+
+          if [ -z "$SERVERCHAN_SENDKEY" ]; then
+            warn "Deployment push skipped" "Set the SERVERCHAN_SENDKEY secret to enable pushes."
+          fi
+          if [[ ! "$SERVERCHAN_SENDKEY" =~ ^scx-([0-9]+)- ]]; then
+            warn "Deployment push skipped" "SERVERCHAN_SENDKEY is not a ServerChan Max key (scx-...). Check the secret."
+          fi
+          uid="${BASH_REMATCH[1]}"
+          echo "::add-mask::$uid"
+
+          repo="${GITHUB_REPOSITORY#*/}"
+          sha="${GITHUB_SHA:0:7}"
+
+          warnings=""
+          add_warning() {
+            if [ -n "$warnings" ]; then
+              warnings+=$'\n'
+            fi
+            warnings+="- $1"
+          }
+          if [ "$SOURCES_UNAVAILABLE" = "true" ]; then
+            add_warning "Template release sources were unavailable, so the update check was skipped"
+          fi
+          if [ "$INSTALL_OUTCOME" = "failure" ] || [ "$DEP_UPDATE_OUTCOME" = "failure" ]; then
+            add_warning "Template update to \`$NEW_VERSION\` failed, so the current version was built"
+          fi
+
+          failed_step=""
+          for pair in "Check template version:$CHECK_RESULT" "Update template dependencies:$UPDATE_RESULT" "Check and build site:$BUILD_RESULT" "Deploy to GitHub Pages:$DEPLOY_RESULT"; do
+            if [ "${pair##*:}" = "failure" ]; then
+              failed_step="${pair%:*}"
+              break
+            fi
+          done
+
+          if [ -n "$failed_step" ]; then
+            title="Website deployment failed"
+            short="$repo: Failed at $failed_step"
+          elif [ "$CHANGES_COMMITTED" = "true" ]; then
+            title="Website template updated"
+            short="$repo: Updated to $NEW_VERSION, redeploying"
+          elif [ "$DEPLOY_RESULT" != "success" ]; then
+            title="Website deployment skipped"
+            short="$repo: Nothing was deployed"
+          elif [ -n "$warnings" ]; then
+            title="Website deployed with warnings"
+            short="$repo: Deployed $sha, $(grep -c '' <<< "$warnings") warning(s)"
+          else
+            title="Website deployed"
+            short="$repo: Deployed $sha"
+          fi
+
+          desp="- Repository: \`$repo\`
+          - Commit: \`$sha\`
+          - Trigger: \`$GITHUB_EVENT_NAME\`
+          - Version check: \`$CHECK_RESULT\`
+          - Template update: \`$UPDATE_RESULT\`
+          - Check and build: \`$BUILD_RESULT\`
+          - Deploy: \`$DEPLOY_RESULT\`"
+          if [ -n "$NEW_VERSION" ]; then
+            desp+=$'\n'"- Template: \`$CURRENT_VERSION\` -> \`$NEW_VERSION\`"
+          fi
+          if [ "$CHANGES_COMMITTED" = "true" ]; then
+            desp+=$'\n\n'"A new deployment was started, and it sends its own push."
+          fi
+          if [ -n "$failed_step" ]; then
+            desp+=$'\n'"- Failed step: \`$failed_step\`"
+          fi
+          if [ -n "$warnings" ]; then
+            desp+=$'\n\n'"**Warnings**"$'\n\n'"$warnings"
+          fi
+          if [ -n "$PAGE_URL" ]; then
+            desp+=$'\n\n'"[View the site]($PAGE_URL)"
+          fi
+          desp+=$'\n\n'"Check the [workflow run]($RUN_URL) for detailed logs."
+
+          body=$(jq -n --arg title "$title" --arg desp "$desp" --arg short "$short" \
+            '{title: $title, desp: $desp, short: $short, tags: ["GitHub"]}')
+          if ! response=$(curl -sS --retry 3 \
+            -H "Authorization: Bearer $SERVERCHAN_SENDKEY" \
+            -H "Content-Type: application/json" \
+            -d "$body" \
+            "https://$uid.max.ft07.com/v1/send"); then
+            warn "Deployment push failed" "Could not reach ServerChan."
+          fi
+          # The logs are public, so print only the push status, not the raw response.
+          push_status=$(jq -r 'if .pushid then "pushid=\(.pushid)" else "code=\(.code // "none") message=\(.message // "")" end' <<< "$response" 2>/dev/null) \
+            || warn "Deployment push failed" "ServerChan returned a response that is not JSON."
+          echo "$push_status"
+          if ! jq -e '.pushid != null' <<< "$response" > /dev/null; then
+            warn "Deployment push failed" "ServerChan rejected the push ($push_status). Check that SERVERCHAN_SENDKEY is correct."
+          fi

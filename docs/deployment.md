@@ -26,42 +26,10 @@ pnpm check
 ## 示例：GitHub Pages
 
 1. 在仓库 Settings → Pages 中，Source 选择 **GitHub Actions**。
-2. 新建 `.github/workflows/deploy.yml`：
-
-   ```yaml
-   name: Deploy
-
-   on:
-     push:
-       branches: [main]
-
-   permissions:
-     contents: read
-     pages: write
-     id-token: write
-
-   jobs:
-     deploy:
-       runs-on: ubuntu-latest
-       environment:
-         name: github-pages
-         url: ${{ steps.deployment.outputs.page_url }}
-       steps:
-         - uses: actions/checkout@v7
-         - uses: pnpm/action-setup@v4
-         - uses: actions/setup-node@v7
-           with:
-             node-version-file: .nvmrc
-             cache: pnpm
-         - run: pnpm install --frozen-lockfile
-         - run: pnpm docs:build
-         - uses: actions/upload-pages-artifact@v4
-           with:
-             path: src/.vuepress/dist
-         - id: deployment
-           uses: actions/deploy-pages@v4
-   ```
-
+2. 仓库已包含 `.github/workflows/deploy.yml`，推送到 `main` 或在 Actions 页面手动运行时依次执行：
+   - 检查 `vuepress-theme-plume` 是否有新版本（比较 GitHub Release 与 npm，只升级不降级）。有新版本时用 `vp-update` 更新依赖、提交到 `main`，再重新触发一次部署；本次不部署。
+   - 执行 `pnpm check`，把 `src/.vuepress/dist` 部署到 GitHub Pages。
+   - 通过 Server酱推送部署结果。需要在 Settings → Secrets and variables → Actions 中添加 `SERVERCHAN_SENDKEY`（Server酱³ 的 `scx-...` 密钥）；未设置时只跳过推送，不影响部署。
 3. 使用自有域名（当前为 `https://www.cssa.dk`）时，在 Settings → Pages → Custom domain 填写域名，并按提示在域名服务商处添加 DNS 记录。
 
 GitHub Pages 文档：<https://docs.github.com/en/pages>。私有仓库能否使用 Pages 取决于账号套餐。
