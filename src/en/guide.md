@@ -1,20 +1,28 @@
 ---
 title: "Student guide"
 description: "Preparing to travel, settling in and campus life."
+pageLayout: home
+config:
+  - type: PageIntro
+    label: "Student life"
+  - type: custom
 ---
 
-::: card title="Copenhagen student handbook"
-**2026–2027 academic year**
+<InfoPanel icon="lucide:book-open" label="CSSA student handbook" layout="row">
+
+## Copenhagen student handbook
+
+**2026–2027 academic year**{.version}
 
 Compiled by the Copenhagen CSSA editorial team. Read the full handbook on Tencent Docs.
 
 The original handbook is in Chinese.
 
-[Read the full handbook](https://docs.qq.com/pdf/DTGNCd0FycXF5Zkxy)
+<VPButton text="Read the full handbook" href="https://docs.qq.com/pdf/DTGNCd0FycXF5Zkxy" suffix-icon="lucide:arrow-up-right" />
 
-:::
+</InfoPanel>
 
-This is a chapter overview. See the original handbook for full details.
+<GuideChapters label="Chapter overview" note="This is a chapter overview. See the original handbook for full details.">
 
 ## Before you arrive {#before-arrival}
 
@@ -64,26 +72,38 @@ Get to know your campus and fellow students.
 
 :::
 
+</GuideChapters>
+
+<HomeSection layout="band" label="Student groups">
+
 ## Meet other new students
 
 Contact the administrators to join the student or second-hand trading group.
 
 :::: card-grid
-::: card title="Copenhagen new student group"
+::: card title="Copenhagen new student group" icon="lucide:message-circle"
 Contact the group administrator on WeChat to join.
 
 <WechatCopy value="zoudageniubia" />
 
+[More contact channels](/en/contact/)
+
 :::
 
-::: card title="Copenhagen student trading group"
+::: card title="Copenhagen student trading group" icon="lucide:shopping-bag"
 Contact the group administrator on WeChat to join the trading group.
 
 <WechatCopy value="JupiterWanderer" />
 
+[More contact channels](/en/contact/)
+
 :::
 
 ::::
+
+</HomeSection>
+
+<InfoPanel icon="lucide:heart-handshake" label="Contribute" tone="plain" layout="side">
 
 ## Share your experience in Denmark
 
@@ -92,3 +112,5 @@ Share your experience of living, working or studying in Denmark. In the CSSA WeC
 Contact us with suggestions or corrections to the handbook.
 
 [Contact channels](/en/contact/)
+
+</InfoPanel>

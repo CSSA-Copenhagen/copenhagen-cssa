@@ -20,6 +20,7 @@ export const da: Dictionary = {
     language: "Vælg sprog",
     skip: "Gå til indhold",
     mobileNav: "Mobilmenu",
+    breadcrumbs: "Brødkrummer",
   },
   footer: {
     tagline: "For kinesiske studerende og forskere i København.",
@@ -37,6 +38,7 @@ export const da: Dictionary = {
     wechat: "WeChat-ID",
   },
   events: {
+    back: "Tilbage til aktiviteter",
     all: "Alle aktiviteter",
     upcoming: "Kommende",
     past: "Tidligere",

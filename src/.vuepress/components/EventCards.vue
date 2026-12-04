@@ -2,6 +2,7 @@
 /** Event cards with an all / upcoming / past filter: `<EventCards />`, or `<EventCards :limit="3" />`. */
 import { computed, ref } from "vue";
 import { RouteLink, withBase } from "vuepress/client";
+import { VPIcon } from "vuepress-theme-plume/client";
 import { formatPublicationDate, type EventStatus } from "../data/events";
 import { useCssa, useEvents } from "../composables/useCssa";
 
@@ -46,14 +47,15 @@ const filtered = computed(() => {
           <span class="event-card__status">
             {{ event.status === "upcoming" ? t.events.upcoming : t.events.past }}
           </span>
+          <span class="event-card__arrow"><VPIcon name="lucide:arrow-up-right" /></span>
         </RouteLink>
         <div class="event-card__body">
           <p v-if="event.category" class="event-card__category">{{ event.category }}</p>
           <RouteLink :to="event.path" class="event-card__title">{{ event.title }}</RouteLink>
           <p class="event-card__summary">{{ event.summary }}</p>
           <p class="event-card__meta">
-            <span v-if="event.date">{{ event.date }}</span>
-            <span v-if="event.location">{{ event.location }}</span>
+            <span v-if="event.date"><VPIcon name="lucide:calendar-days" />{{ event.date }}</span>
+            <span v-if="event.location"><VPIcon name="lucide:map-pin" />{{ event.location }}</span>
             <span v-if="event.publishedAt">
               {{ t.events.published }} {{ formatPublicationDate(event.publishedAt, locale) }}
             </span>
@@ -117,6 +119,7 @@ const filtered = computed(() => {
 .event-card__cover {
   position: relative;
   display: block;
+  overflow: hidden;
   aspect-ratio: 4 / 3;
   background-color: var(--vp-c-brand-soft);
 }
@@ -126,6 +129,40 @@ const filtered = computed(() => {
   height: 100%;
   margin: 0;
   object-fit: cover;
+  transition: transform 0.3s;
+}
+
+/* The cover zooms in slightly and the arrow fills on hover, as on the former site. */
+.event-card__cover:hover img {
+  transform: scale(1.04);
+}
+
+.event-card__arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  color: var(--vp-c-white);
+  font-size: 18px;
+  transition:
+    background-color var(--vp-t-color),
+    color var(--vp-t-color);
+}
+
+.event-card__cover:hover .event-card__arrow {
+  background-color: var(--vp-c-white);
+  color: var(--vp-c-brand-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card__cover img {
+    transition: none;
+  }
 }
 
 .event-card__status {
@@ -181,6 +218,22 @@ const filtered = computed(() => {
   color: var(--vp-c-text-3);
   font-size: 0.8125rem;
   line-height: 1.6;
+}
+
+/* Date and location with an icon; the publication date lines up with their text. */
+.event-card__meta span {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.event-card__meta span :deep(.vp-icon) {
+  flex-shrink: 0;
+  margin-top: 0.3em;
+}
+
+.event-card__meta span:last-child:not(:has(.vp-icon)) {
+  padding-left: calc(1em + 6px);
 }
 
 .event-cards__empty {

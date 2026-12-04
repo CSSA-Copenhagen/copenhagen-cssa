@@ -1,9 +1,16 @@
 ---
 title: "About us"
 description: "Meet the Copenhagen CSSA team and departments."
+pageLayout: home
+config:
+  - type: PageIntro
+    label: "CSSA"
+  - type: custom
 ---
 
-## Connecting students. Supporting our community.
+<HomeSection layout="split" label="Our association">
+
+## Connecting students.<br>Supporting our community.
 
 Founded in March 2024 with support and guidance from the Chinese Embassy in Denmark, CSSA-Copenhagen is a non-political, non-religious and non-profit student association. It supports Chinese students and scholars in Copenhagen through academic exchange, culture, sport and peer support.
 
@@ -15,31 +22,35 @@ CSSA also promotes exchange with international students and other organisations,
 
 [Original CSSA WeChat article](https://mp.weixin.qq.com/s/XXIW6NttsNAFeb6rBgenVw)
 
+</HomeSection>
+
+<HomeSection layout="band" label="Organisation">
+
 ## Our departments {#departments}
 
 What each department does.
 
 :::: card-grid
-::: card title="External Relations & Finance"
+::: card title="External Relations & Finance" icon="lucide:handshake"
 Manages external contacts, partnerships and finances to ensure resources are allocated effectively.
-
 :::
 
-::: card title="Communications"
+::: card title="Communications" icon="lucide:megaphone"
 Promotes events and develops the association's identity to increase awareness and participation.
-
 :::
 
-::: card title="Academic Affairs"
+::: card title="Academic Affairs" icon="lucide:graduation-cap"
 Organises academic activities and encourages exchange between students and scholars.
-
 :::
 
-::: card title="Culture & Sport"
+::: card title="Culture & Sport" icon="lucide:party-popper"
 Plans and runs arts and sporting activities to enrich student life.
-
 :::
 ::::
+
+</HomeSection>
+
+<HomeSection cards="team" label="Members">
 
 ## Our team {#team}
 
@@ -75,3 +86,5 @@ University / subject to be added
 :::
 
 ::::
+
+</HomeSection>

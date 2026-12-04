@@ -11,6 +11,7 @@ import { plumeTheme } from "vuepress-theme-plume";
 import { site } from "./data/site";
 import { dictionaries } from "./data/i18n";
 import { cssaPlugin } from "./plugins/cssa";
+import { llmsOptions } from "./plugins/llms";
 
 const __dirname = getDirname(import.meta.url);
 
@@ -25,6 +26,8 @@ export default defineUserConfig({
       "./components/VPNavBarTranslations.vue",
     ),
     "@theme/Nav/VPNavBarExtra.vue": path.resolve(__dirname, "./components/VPNavBarExtra.vue"),
+    // Two-line title: short name, then the full name of the association in smaller text.
+    "@theme/Nav/VPNavBarTitle.vue": path.resolve(__dirname, "./components/VPNavBarTitle.vue"),
   },
   head: [
     ["link", { rel: "icon", type: "image/jpeg", href: site.logo }],
@@ -69,6 +72,9 @@ export default defineUserConfig({
       git: false,
     },
 
+    // `llms.txt`, `llms-full.txt` and Markdown copies of the pages; see `plugins/llms.ts`.
+    llmstxt: llmsOptions,
+
     /**
      * Local search. Plume has no Danish search texts, so Danish sets all of them.
      * @see https://theme-plume.vuejs.press/guide/features/content-search/
@@ -104,6 +110,25 @@ export default defineUserConfig({
      * @see https://theme-plume.vuejs.press/config/markdown/
      */
     markdown: {
+      /**
+       * Iconify icons, all from the Lucide set. Icons in Markdown (`icon="lucide:…"` on cards and
+       * buttons) are found automatically; the ones below are used inside the custom components.
+       * With `@iconify/json` installed they are bundled at build time, otherwise loaded at runtime.
+       */
+      icon: {
+        provider: "iconify",
+        preload: [
+          "lucide:arrow-left",
+          "lucide:arrow-up-right",
+          "lucide:book-open",
+          "lucide:calendar-days",
+          "lucide:chevron-right",
+          "lucide:heart-handshake",
+          "lucide:map-pin",
+          "lucide:sparkles",
+          "lucide:users-round",
+        ],
+      },
       field: true, // ::: field-group / ::: field
       table: true, // ::: table
       collapse: true, // ::: collapse

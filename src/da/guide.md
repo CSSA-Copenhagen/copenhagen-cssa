@@ -1,20 +1,28 @@
 ---
 title: "Studieguide"
 description: "Forberedelser, ankomst til Danmark og livet på campus."
+pageLayout: home
+config:
+  - type: PageIntro
+    label: "Studieliv"
+  - type: custom
 ---
 
-::: card title="Studiehåndbog for København"
-**Studieåret 2026–2027**
+<InfoPanel icon="lucide:book-open" label="CSSA's studiehåndbog" layout="row">
+
+## Studiehåndbog for København
+
+**Studieåret 2026–2027**{.version}
 
 Udarbejdet af CSSA Københavns redaktion. Læs hele håndbogen på Tencent Docs.
 
 Den originale håndbog er på kinesisk.
 
-[Læs hele håndbogen](https://docs.qq.com/pdf/DTGNCd0FycXF5Zkxy)
+<VPButton text="Læs hele håndbogen" href="https://docs.qq.com/pdf/DTGNCd0FycXF5Zkxy" suffix-icon="lucide:arrow-up-right" />
 
-:::
+</InfoPanel>
 
-Her finder du en kapiteloversigt. Læs originalen for de fulde oplysninger.
+<GuideChapters label="Kapiteloversigt" note="Her finder du en kapiteloversigt. Læs originalen for de fulde oplysninger.">
 
 ## Før ankomsten {#before-arrival}
 
@@ -64,26 +72,38 @@ Lær dit campus og dine medstuderende at kende.
 
 :::
 
+</GuideChapters>
+
+<HomeSection layout="band" label="Studentergrupper">
+
 ## Mød andre nye studerende
 
 Kontakt administratorerne for at blive en del af studentergruppen eller gruppen for brugte ting.
 
 :::: card-grid
-::: card title="Gruppe for nye studerende i København"
+::: card title="Gruppe for nye studerende i København" icon="lucide:message-circle"
 Kontakt gruppeadministratoren på WeChat for at deltage.
 
 <WechatCopy value="zoudageniubia" />
 
+[Flere kontaktmuligheder](/da/contact/)
+
 :::
 
-::: card title="Studentergruppe for brugte ting"
+::: card title="Studentergruppe for brugte ting" icon="lucide:shopping-bag"
 Kontakt gruppeadministratoren på WeChat for at deltage i gruppen.
 
 <WechatCopy value="JupiterWanderer" />
 
+[Flere kontaktmuligheder](/da/contact/)
+
 :::
 
 ::::
+
+</HomeSection>
+
+<InfoPanel icon="lucide:heart-handshake" label="Bidrag til håndbogen" tone="plain" layout="side">
 
 ## Del dine erfaringer fra Danmark
 
@@ -92,3 +112,5 @@ Del dine erfaringer med at bo, arbejde eller studere i Danmark. Vælg “哥哈�
 Kontakt os med forslag og rettelser til håndbogen.
 
 [Kontaktmuligheder](/da/contact/)
+
+</InfoPanel>

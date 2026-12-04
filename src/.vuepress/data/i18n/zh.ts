@@ -19,6 +19,7 @@ export const zh = {
     language: "选择语言",
     skip: "跳转到正文",
     mobileNav: "移动端主导航",
+    breadcrumbs: "面包屑",
   },
   footer: {
     tagline: "服务哥本哈根的中国学生与学者。",
@@ -36,6 +37,7 @@ export const zh = {
     wechat: "微信号",
   },
   events: {
+    back: "返回活动列表",
     all: "全部活动",
     upcoming: "近期活动",
     past: "往期回顾",

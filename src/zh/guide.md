@@ -1,18 +1,26 @@
 ---
 title: "新生指南"
 description: "行前准备、抵丹安顿与校园生活。"
+pageLayout: home
+config:
+  - type: PageIntro
+    label: "留学生活"
+  - type: custom
 ---
 
-::: card title="哥本哈根留学生存手册"
-**2026–2027 学年版**
+<InfoPanel icon="lucide:book-open" label="学联留学手册" layout="row">
+
+## 哥本哈根留学生存手册
+
+**2026–2027 学年版**{.version}
 
 哥本哈根中国学生学者联合会编辑组整理。完整内容请阅读腾讯文档原文。
 
-[在线阅读完整手册](https://docs.qq.com/pdf/DTGNCd0FycXF5Zkxy)
+<VPButton text="在线阅读完整手册" href="https://docs.qq.com/pdf/DTGNCd0FycXF5Zkxy" suffix-icon="lucide:arrow-up-right" />
 
-:::
+</InfoPanel>
 
-以下为章节导览，完整内容请阅读原文。
+<GuideChapters label="章节导览" note="以下为章节导览，完整内容请阅读原文。">
 
 ## 行前准备 {#before-arrival}
 
@@ -62,26 +70,38 @@ description: "行前准备、抵丹安顿与校园生活。"
 
 :::
 
+</GuideChapters>
+
+<HomeSection layout="band" label="新生社群">
+
 ## 加入哥本哈根新生群
 
 联系群管理员，加入交流或二手交易社群。
 
 :::: card-grid
-::: card title="哥本哈根新生群"
+::: card title="哥本哈根新生群" icon="lucide:message-circle"
 想加入新生群，请联系群管理员微信。
 
 <WechatCopy value="zoudageniubia" />
 
+[更多联系渠道](/zh/contact/)
+
 :::
 
-::: card title="哥本哈根新生二手交易群"
+::: card title="哥本哈根新生二手交易群" icon="lucide:shopping-bag"
 想加入二手交易群，请联系群管理员微信。
 
 <WechatCopy value="JupiterWanderer" />
 
+[更多联系渠道](/zh/contact/)
+
 :::
 
 ::::
+
+</HomeSection>
+
+<InfoPanel icon="lucide:heart-handshake" label="手册共建" tone="plain" layout="side">
 
 ## 分享你的丹麦生活经验
 
@@ -90,3 +110,5 @@ description: "行前准备、抵丹安顿与校园生活。"
 如有手册修改建议，欢迎联系我们，协助修正与勘误。
 
 [查看联系渠道](/zh/contact/)
+
+</InfoPanel>

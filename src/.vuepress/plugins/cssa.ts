@@ -124,7 +124,8 @@ export function cssaPlugin(): Plugin {
       const locale = pageLocale(page);
       if (!locale) return;
 
-      if (page.frontmatter.pageLayout === "home") addJsonLd(page, organizationJsonLd(locale));
+      // Inner pages use the home layout too; only the language home pages describe the association.
+      if (page.path === `/${locale}/`) addJsonLd(page, organizationJsonLd(locale));
 
       // YAML may parse `createTime` as a Date; Plume expects a string.
       const createTime = dateString(page.frontmatter.createTime);

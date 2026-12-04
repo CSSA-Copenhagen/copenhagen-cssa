@@ -15,7 +15,7 @@
 
 - 来源：维护者提供的图片。
 - 学联徽标：`public/images/cssa-logo.jpg`，用于页头、页脚与浏览器图标。
-- 小红书二维码：`public/images/xiaohongshu-qr.png`，用于联系我们页面；保留完整原图，并提供原图查看入口。
+- 小红书二维码：`public/images/xiaohongshu-qr.png`，保留为原始素材。联系页的二维码由 `@[qrcode]` 按图中读出的链接 `http://xhslink.com/Y0Wu3C` 生成。
 - 未将小红书二维码用作微信公众号二维码。
 
 ## 往期活动照片
@@ -39,5 +39,5 @@
 - BII参访照片：`public/images/events/bii-visit.webp`、`bii-discussion.webp`。
 - Buddy Program：`public/images/events/buddy-program.webp`、`buddy-introduction.webp`、`buddy-participants.png`、`buddy-timeline.webp`、`buddy-registration.webp`。报名海报作为已结束项目的存档展示。
 - 中秋祝福海报：`public/images/updates/mid-autumn-2026.webp`，保留完整画幅，可点击查看原图。
-- 微信公众号二维码：联系页使用 `site.wechatQr` 当前指定的 `public/images/wechat-official-qr.png`；`public/images/wechat-qr.webp` 来自2024年学联简介，保留为原始素材。
+- 微信公众号二维码：`public/images/wechat-official-qr.png` 与来自2024年学联简介的 `public/images/wechat-qr.webp` 保留为原始素材。联系页的二维码由 `@[qrcode]` 按图中读出的链接 `http://weixin.qq.com/r/OxJaQmrEkDfvrS4h90cp` 生成。
 - 迎新邀请函使用已有新港视频封面作城市示意，未将该图标为活动现场照片。学联招新动态使用招新 HTML 中的原始人物插画（`public/images/updates/recruitment-2026.webp`），配以页面文字排版；活动拼图继续保留在往期活动相册。

@@ -9,7 +9,7 @@ config:
     bannerMask:
       light: 0.4
     hero:
-      name: "Langt hjemmefra. Tættere på hinanden."
+      name: "Langt hjemmefra.\nTættere på hinanden."
       tagline: CSSA-COPENHAGEN
       text: "Mød nye mennesker, og del hverdagen i København."
       actions:
@@ -19,27 +19,38 @@ config:
         - theme: alt
           text: "Se aktiviteter"
           link: /da/events/
-  - type: features
+  - type: HomeQuickLinks
     features:
       - title: "Om CSSA"
         details: "Foreningen og afdelingerne"
         link: /da/about/
+        icon: lucide:users-round
       - title: "Tidligere aktiviteter"
         details: "Billeder og højdepunkter"
         link: /da/events/
+        icon: lucide:sparkles
       - title: "Studieguide"
         details: "Håndbog og studentergrupper"
         link: /da/guide/
+        icon: lucide:book-open
   - type: custom
 ---
 
-## Livet i København. Vær med i fællesskabet.
+<HomeSection layout="split">
+
+## Livet i København.<br>Vær med i fællesskabet.
 
 CSSA-Copenhagen blev grundlagt i marts 2024 med støtte og vejledning fra Kinas ambassade i Danmark. Vi er en upolitisk, ikke-religiøs og almennyttig studenterforening for kinesiske studerende og forskere i København med faglig udveksling, kultur, sport og støtte til nye studerende.
 
 Støtte til nye studerende · Faglig udveksling · Kultur og sport
 
 [Læs om foreningen](/da/about/)
+
+</HomeSection>
+
+<HomeSection cards="media">
+
+<!-- region updates -->
 
 ## Seneste nyt
 
@@ -69,6 +80,12 @@ Under den samme måne, nær eller langt væk, sender CSSA København varme hilsn
 :::
 ::::
 
+<!-- endregion updates -->
+
+</HomeSection>
+
+<HomeSection layout="band">
+
 ## Seneste aktiviteter
 
 Artikler vises efter udgivelsesdato. Hver aktivitet viser også datoen for arrangementet.
@@ -77,27 +94,47 @@ Artikler vises efter udgivelsesdato. Hver aktivitet viser også datoen for arran
 
 [Alle aktiviteter](/da/events/)
 
+</HomeSection>
+
+<HomeSection cards="media">
+
+<!-- region highlights -->
+
 ## Højdepunkter fra tidligere aktiviteter
 
 Kultur, sport, faglig udveksling og velkomst til nye studerende.
 
-**Kultur og sport**
-
+:::: card-grid
+::: card title="Kultur og sport"
 ![CSSA Københavns billedsamling med kor, vandreture, kinesisk nytår, dragebådsfestival, basketball og bordtennis](/images/memories/culture-sports.png)
 
 Korkonkurrence, vandreture, kinesisk nytår, dragebådsfestival samt basketball- og bordtenniskampe.
 
-**Faglig udveksling og støtte til studerende**
+:::
 
+::: card title="Faglig udveksling og støtte til studerende"
 ![CSSA Københavns billedsamling med faglige samtaler, karriereoplæg, virksomhedsbesøg og velkomst til nye studerende](/images/memories/academic-welcome.png)
 
 Faglige samtaler, oplæg om karriere og sikkerhed, besøg på BioInnovation Institute og velkomst til nye studerende.
 
-## Lige ankommet? Start dit nye kapitel her.
+:::
+::::
+
+<!-- endregion highlights -->
+
+</HomeSection>
+
+<HomeGuideBanner label="NY I KØBENHAVN?" :chapter="['DIT NÆSTE', 'KAPITEL.']" caption="KØBENHAVN · STUDIEGUIDE">
+
+## Lige ankommet?<br>Start dit nye kapitel her.
 
 Før afrejse, ved ankomst og i studielivet. En guide, der hjælper dig med at finde dig til rette i København.
 
 [Åbn studieguiden](/da/guide/)
+
+</HomeGuideBanner>
+
+<HomeSection cards="team">
 
 ## Vores medlemmer
 
@@ -136,6 +173,12 @@ Universitet / fag tilføjes senere
 
 [Team og afdelinger](/da/about/#team)
 
+</HomeSection>
+
+<HomeSection layout="strip">
+
 ## Bliv en del af en studentergruppe, eller samarbejd med CSSA.
 
 [Kontakt](/da/contact/)
+
+</HomeSection>
