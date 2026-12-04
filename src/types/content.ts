@@ -12,7 +12,8 @@ export interface AssociationEvent {
   location: string;
   summary: string;
   image: string | null;
-  paragraphs: string[];
+  /** Article text from the Markdown file, as HTML. */
+  bodyHtml: string;
   registrationUrl: string | null;
   publishedAt: string | null;
   sourceUrl: string | null;
@@ -24,7 +25,7 @@ export interface AssociationEvent {
       Exclude<Locale, "zh">,
       Pick<
         AssociationEvent,
-        "title" | "category" | "date" | "location" | "summary" | "paragraphs" | "schedule"
+        "title" | "category" | "date" | "location" | "summary" | "bodyHtml" | "schedule"
       >
     >
   >;
