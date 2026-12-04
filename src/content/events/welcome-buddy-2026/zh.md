@@ -1,0 +1,29 @@
+---
+title: 2026 哥本哈根迎新会暨 Buddy Program 线下破冰会
+category: 新生支持 · 邀请函存档
+summary: 迎新与安全宣讲、学长学姐经验分享，以及面向本届 Buddy Program 成员的线下交流。
+date: 2026年9月19日 · 15:30–20:00
+location: Copenhagen Biocenter · Ole Maaløes Vej 5, 2100 København
+schedule:
+  - time: 15:30–15:55
+    description: 入场签到
+  - time: 16:00–18:00
+    description: 迎新会暨「平安进校园」安全宣讲
+  - time: 18:00–20:00
+    description: Buddy Program 成员破冰交流与晚餐
+status: past
+number: "02"
+publishedAt: 2026-09-12
+startDate: 2026-09-19T15:30:00+02:00
+endDate: 2026-09-19T20:00:00+02:00
+image: /images/nyhavn-poster.jpg
+sourceUrl: https://mp.weixin.qq.com/s/mfYwQTi1N3d2NH9PsFykZw
+---
+
+2026年迎新会邀请在哥本哈根的新同学参与交流。以下信息整理自9月12日发布的邀请函，活动日期已过，页面保留当时的安排供查阅。
+
+迎新会设置「平安进校园」安全宣讲，由中国驻丹麦大使馆领事官员分享安全与防诈骗知识；学长学姐介绍在丹学习生活经验，并安排互动问答与丹麦特色小吃。
+
+18:00起的 Buddy Program 线下破冰会仅面向本届 Buddy Program 成员，包括互动游戏、伙伴交流与免费晚餐。
+
+活动地点为哥本哈根大学北校区 Copenhagen Biocenter，block 4 的 Lundbeckfond-auditoriet，地址为 Ole Maaløes Vej 5, 2100 København。

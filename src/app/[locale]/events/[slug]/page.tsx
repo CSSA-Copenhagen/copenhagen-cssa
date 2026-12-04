@@ -74,9 +74,7 @@ export default async function EventPage({ params }: Props) {
       <div className="detail-body">
         <div>
           <h2>{t.events.introduction}</h2>
-          {event.paragraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+          <div className="event-markdown" dangerouslySetInnerHTML={{ __html: event.bodyHtml }} />
           {event.schedule && (
             <section className="event-schedule">
               <h2>{t.events.schedule}</h2>

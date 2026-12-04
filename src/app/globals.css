@@ -932,7 +932,8 @@ h3 {
   font-weight: 500;
   margin-bottom: 22px;
 }
-.detail-body > div > p {
+.detail-body > div > p,
+.event-markdown > p {
   color: var(--muted);
   margin-bottom: 20px;
 }

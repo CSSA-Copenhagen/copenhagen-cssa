@@ -1,0 +1,67 @@
+import fs from "node:fs";
+import path from "node:path";
+import { marked } from "marked";
+import { parse } from "yaml";
+import { locales, type Locale } from "@/i18n/config";
+
+/**
+ * Markdown content: one folder per item, one file per language.
+ *
+ *   src/content/<collection>/<slug>/zh.md   required, holds the shared fields
+ *   src/content/<collection>/<slug>/en.md   optional, falls back to zh.md
+ *   src/content/<collection>/<slug>/da.md   optional, falls back to zh.md
+ *
+ * Files are read when the pages are built, so the site stays statically rendered.
+ * The YAML header keeps dates such as `2026-09-18` as plain text.
+ */
+export type MarkdownFile = {
+  /** Path from the project root, used in error messages. */
+  file: string;
+  data: Record<string, unknown>;
+  /** The body after the YAML header, as HTML. */
+  html: string;
+};
+
+export type MarkdownItem = {
+  slug: string;
+  files: { zh: MarkdownFile } & Partial<Record<Locale, MarkdownFile>>;
+};
+
+const header = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
+
+function readFile(file: string): MarkdownFile {
+  const source = fs.readFileSync(file, "utf8");
+  const match = header.exec(source);
+  const data: unknown = match ? parse(match[1]) : {};
+  return {
+    file: path.relative(process.cwd(), file),
+    data: data && typeof data === "object" ? (data as Record<string, unknown>) : {},
+    html: marked.parse(match ? source.slice(match[0].length) : source, { async: false }),
+  };
+}
+
+export function readCollection(collection: string): MarkdownItem[] {
+  const root = path.join(process.cwd(), "src/content", collection);
+  return fs
+    .readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name: slug }) => {
+      const files: Partial<Record<Locale, MarkdownFile>> = {};
+      for (const locale of locales) {
+        const file = path.join(root, slug, `${locale}.md`);
+        if (fs.existsSync(file)) files[locale] = readFile(file);
+      }
+      if (!files.zh) throw new Error(`src/content/${collection}/${slug}/zh.md is missing`);
+      return { slug, files: files as MarkdownItem["files"] };
+    });
+}
+
+/** Stops the build with the file name when a required field is empty. */
+export function requireFields(file: MarkdownFile, fields: readonly string[]) {
+  for (const field of fields) {
+    const value = file.data[field];
+    if (value === undefined || value === null || value === "") {
+      throw new Error(`${file.file}: "${field}" is required`);
+    }
+  }
+}
