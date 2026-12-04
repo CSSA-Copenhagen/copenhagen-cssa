@@ -1,9 +1,9 @@
 name: Check and Deploy
 
 on:
-  # Deploy when changes are pushed to main
+  # Deploy when changes are pushed to any branch
   push:
-    branches: [main]
+    branches: ["**"]
   # Allow manual deployment
   workflow_dispatch:
 

@@ -21,7 +21,7 @@ pnpm format                     # Prettier 格式化
 pnpm check                      # format:check + typecheck + docs:build，CI 同样执行这一步
 ```
 
-构建产物在 `src/.vuepress/dist`。GitHub Actions：`.github/workflows/ci.yml` 在 PR 时执行 `pnpm check`；`.github/workflows/deploy.yml` 在 push 到 `main` 或手动触发时检查 Plume 新版本（有新版本则自动更新依赖并提交、重新触发部署），执行 `pnpm check` 后部署到 GitHub Pages，并通过 Server酱推送结果。
+构建产物在 `src/.vuepress/dist`。GitHub Actions：`.github/workflows/ci.yml` 在 PR 时执行 `pnpm check`；`.github/workflows/deploy.yml` 在 push 到任意分支或手动触发时检查 Plume 新版本（有新版本则自动更新依赖并提交、重新触发部署），执行 `pnpm check` 后部署到 GitHub Pages，并通过 Server酱推送结果。
 
 ## 目录与职责
 

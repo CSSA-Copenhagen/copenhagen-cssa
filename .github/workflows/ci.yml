@@ -1,6 +1,6 @@
 name: Website checks
 
-# Pushes to main are checked by deploy.yml
+# Pushes are checked by deploy.yml
 on:
   pull_request:
 

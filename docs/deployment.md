@@ -26,8 +26,8 @@ pnpm check
 ## 示例：GitHub Pages
 
 1. 在仓库 Settings → Pages 中，Source 选择 **GitHub Actions**。
-2. 仓库已包含 `.github/workflows/deploy.yml`，推送到 `main` 或在 Actions 页面手动运行时依次执行：
-   - 检查 `vuepress-theme-plume` 是否有新版本（比较 GitHub Release 与 npm，只升级不降级）。有新版本时用 `vp-update` 更新依赖、提交到 `main`，再重新触发一次部署；本次不部署。
+2. 仓库已包含 `.github/workflows/deploy.yml`，推送到任意分支或在 Actions 页面手动运行时依次执行：
+   - 检查 `vuepress-theme-plume` 是否有新版本（比较 GitHub Release 与 npm，只升级不降级）。有新版本时用 `vp-update` 更新依赖、提交到当前分支，再重新触发一次部署；本次不部署。
    - 执行 `pnpm check`，把 `src/.vuepress/dist` 部署到 GitHub Pages。
    - 通过 Server酱推送部署结果。需要在 Settings → Secrets and variables → Actions 中添加 `SERVERCHAN_SENDKEY`（Server酱³ 的 `scx-...` 密钥）；未设置时只跳过推送，不影响部署。
 3. 使用自有域名（当前为 `https://www.cssa.dk`）时，在 Settings → Pages → Custom domain 填写域名，并按提示在域名服务商处添加 DNS 记录。
