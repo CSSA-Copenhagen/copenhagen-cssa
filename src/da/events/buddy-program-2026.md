@@ -29,12 +29,12 @@ Ansøgningsfristen var den 15. august 2026 kl. 23:59. Ansøgninger blev planlagt
 
 Dette er de originale kinesiske plakater. Denne ansøgningsrunde er lukket.
 
-![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 1](../../../public/images/events/buddy-introduction.webp)
+![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 1](../../assets/images/events/buddy-introduction.webp)
 
-![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 2](../../../public/images/events/buddy-participants.png)
+![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 2](../../assets/images/events/buddy-participants.png)
 
-![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 3](../../../public/images/events/buddy-timeline.webp)
+![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 3](../../assets/images/events/buddy-timeline.webp)
 
-![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 4](../../../public/images/events/buddy-registration.webp)
+![Buddy Program 2026: hjælp til nye studerende · Billeder fra artiklen 4](../../assets/images/events/buddy-registration.webp)
 
 [Læs artiklen på WeChat](https://mp.weixin.qq.com/s/93ian0oFvSGJOWSN_pz-ig)

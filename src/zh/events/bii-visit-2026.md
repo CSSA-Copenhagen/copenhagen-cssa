@@ -26,6 +26,6 @@ BII 首席执行官 Jens Nielsen 分享了自己的科研与创业经历，并�
 
 ## 原文图片
 
-![从科研到创业：在丹中国学生学者探访 BII · 原文图片 1](../../../public/images/events/bii-discussion.webp)
+![从科研到创业：在丹中国学生学者探访 BII · 原文图片 1](../../assets/images/events/bii-discussion.webp)
 
 [阅读公众号原文](https://mp.weixin.qq.com/s/qJETraKCv3fzq681YM8yZA)

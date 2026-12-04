@@ -29,12 +29,12 @@ Buddy Program 是哥本哈根学联发起的新老生互助计划。学联根据
 
 以下为中文原始海报，本轮报名已结束。
 
-![2026 迎新季 Buddy Program：点灯计划 · 原文图片 1](../../../public/images/events/buddy-introduction.webp)
+![2026 迎新季 Buddy Program：点灯计划 · 原文图片 1](../../assets/images/events/buddy-introduction.webp)
 
-![2026 迎新季 Buddy Program：点灯计划 · 原文图片 2](../../../public/images/events/buddy-participants.png)
+![2026 迎新季 Buddy Program：点灯计划 · 原文图片 2](../../assets/images/events/buddy-participants.png)
 
-![2026 迎新季 Buddy Program：点灯计划 · 原文图片 3](../../../public/images/events/buddy-timeline.webp)
+![2026 迎新季 Buddy Program：点灯计划 · 原文图片 3](../../assets/images/events/buddy-timeline.webp)
 
-![2026 迎新季 Buddy Program：点灯计划 · 原文图片 4](../../../public/images/events/buddy-registration.webp)
+![2026 迎新季 Buddy Program：点灯计划 · 原文图片 4](../../assets/images/events/buddy-registration.webp)
 
 [阅读公众号原文](https://mp.weixin.qq.com/s/93ian0oFvSGJOWSN_pz-ig)

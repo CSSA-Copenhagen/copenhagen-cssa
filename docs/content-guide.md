@@ -17,7 +17,7 @@
 | 正式域名、logo、合作邮箱、首屏出处 | `src/.vuepress/data/site.ts`                      |
 | 品牌色与字体                       | `src/.vuepress/styles/theme.css`                  |
 
-图片放在 `public/images/`。正文图片用相对 Markdown 文件的路径，如 `src/zh/README.md` 写 `../../public/images/文件名.jpg`、`src/zh/events/*.md` 写 `../../../public/images/文件名.jpg`，构建时会自动适配部署路径；frontmatter 的 `cover`、`banner`、`video` 仍写 `/images/...`、`/videos/...`，由组件处理。优先使用本地图片，避免外部图片变更、失效或未经授权。
+正文图片放在 `src/assets/images/`，用相对 Markdown 文件的路径引用，如 `src/zh/README.md` 写 `../assets/images/文件名.jpg`、`src/zh/events/*.md` 写 `../../assets/images/文件名.jpg`，构建时会自动适配部署路径。正文图片不能放在 `public/`，否则开发服务器无法加载。frontmatter 的 `cover`、`banner`、`video` 与 logo 用到的文件放在 `public/images/`、`public/videos/`，写 `/images/...`、`/videos/...`，由组件处理。优先使用本地图片，避免外部图片变更、失效或未经授权。
 
 页面排版用 Plume 的 Markdown 扩展，常用的有 `::: card` / `:::: card-grid`（卡片）、`::: steps`（步骤）、`::: collapse`（折叠）、`::: info`（提示框）。容器嵌套时外层冒号更多；列表或段落后的 `:::` 结束标记前空一行。语法见 <https://theme-plume.vuejs.press/guide/markdown/>。
 

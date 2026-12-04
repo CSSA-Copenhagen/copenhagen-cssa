@@ -26,6 +26,6 @@ Participants discussed translating research into applications, taking the first 
 
 ## Images from the article
 
-![From research to entrepreneurship: a visit to BII · Images from the article 1](../../../public/images/events/bii-discussion.webp)
+![From research to entrepreneurship: a visit to BII · Images from the article 1](../../assets/images/events/bii-discussion.webp)
 
 [Read the WeChat article](https://mp.weixin.qq.com/s/qJETraKCv3fzq681YM8yZA)

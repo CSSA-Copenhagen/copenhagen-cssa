@@ -29,12 +29,12 @@ Applications closed on 15 August 2026 at 23:59. Reviews were scheduled for 16–
 
 These are the original Chinese posters. This application round is closed.
 
-![Buddy Program 2026: helping new students settle in · Images from the article 1](../../../public/images/events/buddy-introduction.webp)
+![Buddy Program 2026: helping new students settle in · Images from the article 1](../../assets/images/events/buddy-introduction.webp)
 
-![Buddy Program 2026: helping new students settle in · Images from the article 2](../../../public/images/events/buddy-participants.png)
+![Buddy Program 2026: helping new students settle in · Images from the article 2](../../assets/images/events/buddy-participants.png)
 
-![Buddy Program 2026: helping new students settle in · Images from the article 3](../../../public/images/events/buddy-timeline.webp)
+![Buddy Program 2026: helping new students settle in · Images from the article 3](../../assets/images/events/buddy-timeline.webp)
 
-![Buddy Program 2026: helping new students settle in · Images from the article 4](../../../public/images/events/buddy-registration.webp)
+![Buddy Program 2026: helping new students settle in · Images from the article 4](../../assets/images/events/buddy-registration.webp)
 
 [Read the WeChat article](https://mp.weixin.qq.com/s/93ian0oFvSGJOWSN_pz-ig)

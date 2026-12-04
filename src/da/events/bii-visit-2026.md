@@ -26,6 +26,6 @@ Deltagerne stillede spørgsmål om anvendelse af forskningsresultater, de først
 
 ## Billeder fra artiklen
 
-![Fra forskning til iværksætteri: besøg på BII · Billeder fra artiklen 1](../../../public/images/events/bii-discussion.webp)
+![Fra forskning til iværksætteri: besøg på BII · Billeder fra artiklen 1](../../assets/images/events/bii-discussion.webp)
 
 [Læs artiklen på WeChat](https://mp.weixin.qq.com/s/qJETraKCv3fzq681YM8yZA)
