@@ -66,7 +66,8 @@ async function copy() {
 }
 
 .wechat-copy__button:hover {
-  background-color: var(--vp-c-brand-1);
+  border-color: var(--cssa-brand-solid);
+  background-color: var(--cssa-brand-solid);
   color: var(--vp-c-white);
 }
 

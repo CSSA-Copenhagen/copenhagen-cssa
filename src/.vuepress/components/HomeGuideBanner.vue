@@ -49,15 +49,15 @@ defineProps<{
 <style scoped>
 .home-guide-banner {
   --home-guide-text: var(--vp-c-white);
-  --home-guide-muted: rgb(255 255 255 / 78%);
-  --home-guide-line: rgb(255 255 255 / 15%);
+  --home-guide-muted: var(--cssa-on-brand-muted);
+  --home-guide-line: var(--cssa-on-brand-line);
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 48px;
   align-items: center;
   margin: 88px 0;
   padding: 52px 60px;
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--cssa-brand-solid);
   color: var(--home-guide-text);
 }
 
@@ -99,7 +99,7 @@ defineProps<{
   padding: 12px 24px;
   border-radius: 4px;
   background-color: var(--vp-c-white);
-  color: var(--vp-c-brand-1);
+  color: var(--cssa-brand-on-light);
   font-weight: 500;
   text-decoration: none;
   transition: opacity var(--vp-t-color);

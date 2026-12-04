@@ -64,15 +64,11 @@ defineProps<{
 
 .info-panel--brand {
   --info-panel-text: var(--vp-c-white);
-  --info-panel-muted: rgb(255 255 255 / 78%);
+  --info-panel-muted: var(--cssa-on-brand-muted);
   --info-panel-accent: var(--vp-c-white);
-  --info-panel-line: rgb(255 255 255 / 18%);
+  --info-panel-line: var(--cssa-on-brand-line);
   border-color: transparent;
-  background-color: var(--vp-c-brand-1);
-}
-
-.dark .info-panel--brand {
-  background-color: var(--vp-c-brand-3);
+  background-color: var(--cssa-brand-solid);
 }
 
 .info-panel--plain {
@@ -196,7 +192,7 @@ defineProps<{
 .info-panel--brand .info-panel__body :deep(.vp-button) {
   border-color: var(--vp-c-white);
   background-color: var(--vp-c-white);
-  color: var(--vp-c-brand-1);
+  color: var(--cssa-brand-on-light);
 }
 
 .info-panel--brand .info-panel__body :deep(.vp-button:hover) {

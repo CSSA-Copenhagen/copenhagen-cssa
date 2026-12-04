@@ -62,6 +62,7 @@ const { t } = useCssa();
   flex-shrink: 0;
   height: 40px;
   margin-right: 10px;
+  border-radius: 50%;
 }
 
 .name {

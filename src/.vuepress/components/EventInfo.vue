@@ -83,13 +83,13 @@ const { t, locale } = useCssa();
   aspect-ratio: 16 / 9;
   margin-bottom: 24px;
   object-fit: contain;
-  background-color: var(--vp-c-bg-soft);
+  background-color: var(--cssa-surface-card);
 }
 
 .event-info__facts {
   padding: 20px 24px;
   border: 1px solid var(--vp-c-divider);
-  background-color: var(--vp-c-bg-soft);
+  background-color: var(--cssa-surface-card);
   font-size: 0.875rem;
 }
 
@@ -127,13 +127,13 @@ const { t, locale } = useCssa();
   align-items: center;
   padding: 8px 18px;
   border-radius: 20px;
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--cssa-brand-solid);
   color: var(--vp-c-white);
   font-weight: 500;
   text-decoration: none;
 }
 
 .event-info__register:hover {
-  background-color: var(--vp-c-brand-2);
+  background-color: var(--cssa-brand-solid-hover);
 }
 </style>

@@ -113,7 +113,7 @@ const filtered = computed(() => {
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
-  background-color: var(--vp-c-bg-soft);
+  background-color: var(--cssa-surface-card);
 }
 
 .event-card__cover {
@@ -156,7 +156,7 @@ const filtered = computed(() => {
 
 .event-card__cover:hover .event-card__arrow {
   background-color: var(--vp-c-white);
-  color: var(--vp-c-brand-1);
+  color: var(--cssa-brand-on-light);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -171,7 +171,7 @@ const filtered = computed(() => {
   left: 12px;
   padding: 2px 10px;
   border-radius: 4px;
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--cssa-brand-solid);
   color: var(--vp-c-white);
   font-size: 0.75rem;
 }

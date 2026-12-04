@@ -7,7 +7,8 @@ config:
     banner: /images/nyhavn-poster.jpg
     video: /videos/nyhavn.mp4
     bannerMask:
-      light: 0.4
+      light: 0.5
+      dark: 0.55
     hero:
       name: "远在北欧，\n近在一起。"
       tagline: CSSA-COPENHAGEN

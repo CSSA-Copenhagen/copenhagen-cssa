@@ -7,13 +7,30 @@
   --vp-c-brand-2: #64212e;
   --vp-c-brand-3: #a4485a;
   --vp-c-brand-soft: rgb(132 46 60 / 14%);
+  --vp-c-text-hero-tagline: rgb(235 235 245 / 78%);
+  --cssa-brand-solid: #842e3c;
+  --cssa-brand-solid-hover: #64212e;
+  --cssa-brand-on-light: #842e3c;
+  --cssa-on-brand-muted: rgb(255 255 255 / 78%);
+  --cssa-on-brand-line: rgb(255 255 255 / 15%);
+  --cssa-surface-card: var(--vp-c-bg-soft);
 }
 
-.dark {
+[data-theme="dark"] {
   --vp-c-brand-1: #d98a98;
-  --vp-c-brand-2: #c46e7e;
+  --vp-c-brand-2: #e3a1ad;
   --vp-c-brand-3: #a4485a;
   --vp-c-brand-soft: rgb(217 138 152 / 16%);
+  --vp-c-text-hero-name: rgb(255 255 245 / 92%);
+  --vp-c-text-hero-text: rgb(255 255 245 / 90%);
+  --cssa-brand-solid: #8f3a4a;
+  --cssa-brand-solid-hover: #9b4152;
+  --cssa-on-brand-muted: rgb(255 255 255 / 84%);
+  --cssa-on-brand-line: rgb(255 255 255 / 18%);
+  --cssa-surface-card: var(--vp-c-bg-elv);
+  --vp-button-brand-bg: var(--cssa-brand-solid);
+  --vp-button-brand-hover-bg: var(--cssa-brand-solid-hover);
+  --vp-button-brand-active-bg: var(--vp-c-brand-3);
 }
 
 html:root,
