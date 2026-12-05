@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { marked } from "marked";
+import { Marked } from "marked";
 import { parse } from "yaml";
 import { locales, type Locale } from "@/i18n/config";
 
@@ -30,6 +30,32 @@ export type MarkdownItem = {
 
 const header = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
+function escapeHtml(text: string) {
+  return text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+/** Link and image addresses allowed in a body; others (javascript:, data: …) are dropped. */
+const safeUrl = /^(https?:\/\/|mailto:|tel:|\/|#|\.{1,2}\/)/i;
+
+/**
+ * Bodies are edited in the CMS and inserted into the page as HTML, so raw HTML in a body is
+ * shown as text and links or images with an unsafe address keep only their text.
+ * Returning false uses marked's default output.
+ */
+const markdown = new Marked({
+  renderer: {
+    html({ text }) {
+      return escapeHtml(text);
+    },
+    link({ href, tokens }) {
+      return safeUrl.test(href) ? false : this.parser.parseInline(tokens);
+    },
+    image({ href, text }) {
+      return safeUrl.test(href) ? false : escapeHtml(text);
+    },
+  },
+});
+
 function readFile(file: string): MarkdownFile {
   const source = fs.readFileSync(file, "utf8");
   const match = header.exec(source);
@@ -37,7 +63,7 @@ function readFile(file: string): MarkdownFile {
   return {
     file: path.relative(process.cwd(), file),
     data: data && typeof data === "object" ? (data as Record<string, unknown>) : {},
-    html: marked.parse(match ? source.slice(match[0].length) : source, { async: false }),
+    html: markdown.parse(match ? source.slice(match[0].length) : source, { async: false }),
   };
 }
 
