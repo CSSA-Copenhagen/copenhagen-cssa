@@ -29,6 +29,10 @@ public_folder: /images
 # Uploads go to the Cloudflare R2 bucket served at https://static.cssa.dk.
 # The Secret Access Key is not stored here; an admin enters it once in the
 # Additions Administration page and it is shared with all editors.
+# The media library opens the bucket root. Sveltia CMS roles cannot limit
+# editors to certain folders, so R2 bucket lock rules protect the site's core
+# assets (logo, QR codes, home page video and poster) and keep every new
+# upload from being deleted or overwritten for 24 hours.
 media_libraries:
   # Convert photos to WebP (max 2048 px wide) before upload, then reject files
   # still larger than 3 MB (3 * 1024 * 1024 bytes). The size is checked after

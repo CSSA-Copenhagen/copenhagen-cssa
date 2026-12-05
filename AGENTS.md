@@ -9,7 +9,7 @@
 
 # 项目概况
 
-哥本哈根学联（Copenhagen CSSA）官网。Next.js 16 App Router、React 19、TypeScript 5.9，Node.js 22（见 `.nvmrc`）。运行时依赖只有 `next`、`react`、`react-dom`、`lucide-react`，新增依赖需用户同意。
+哥本哈根学联（Copenhagen CSSA）官网。Next.js 16 App Router、React 19、TypeScript 5.9，Node.js 22（见 `.nvmrc`）。运行时依赖只有 `next`、`react`、`react-dom`、`lucide-react`，以及读取 Markdown 内容用的 `marked`、`yaml`（`src/lib/markdown.ts`），新增依赖需用户同意。
 
 ## 常用命令
 

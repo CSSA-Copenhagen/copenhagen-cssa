@@ -8,6 +8,12 @@
     <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
   </head>
   <body>
-    <script src="https://unpkg.com/@sveltia/cms@5.4.0/dist/sveltia-cms.js"></script>
+    <!-- Pinned version with Subresource Integrity. When upgrading, update the hash:
+         curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.4.0/dist/sveltia-cms.js"
+      integrity="sha384-YVMx9X0T6thgIPltenPQEJQcb4djEBptxWX/D8rcX1JHbqHM1Fwekyc027N1DXgU"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
