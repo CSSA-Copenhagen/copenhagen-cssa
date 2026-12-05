@@ -3,17 +3,20 @@
 
 backend:
   name: github
-  repo: zouge666/copenhagen-cssa
+  repo: CSSA-Copenhagen/copenhagen-cssa
   branch: main
-  # Sign in with a GitHub personal access token, or set base_url to a deployed
-  # Sveltia CMS Authenticator to sign in with GitHub OAuth.
-  # base_url: https://sveltia-cms-auth.<subdomain>.workers.dev
+  # Sign in through Sveltia CMS Additions (https://sveltiacms.app/en/docs/additions),
+  # deployed as a Cloudflare Worker. Accounts, roles and shared credentials are
+  # managed on its Administration page.
+  auth_type: additions
+  base_url: https://cms.cssa.dk
 
 media_folder: public/images
 public_folder: /images
 
 # Uploads go to the Cloudflare R2 bucket served at https://static.cssa.dk.
-# The Secret Access Key is not stored here; the CMS asks for it on first upload.
+# The Secret Access Key is not stored here; an admin enters it once in the
+# Additions Administration page and it is shared with all editors.
 media_libraries:
   # Reject uploads larger than 3 MB (3 * 1024 * 1024 bytes).
   all:
