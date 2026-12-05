@@ -23,7 +23,8 @@ collections:
     label_singular: 活动
     folder: src/content/events
     path: "{{slug}}/index"
-    slug: "{{fields._slug}}"
+    slug:
+      editable: true
     extension: md
     format: frontmatter
     media_folder: /public/images/events
@@ -109,7 +110,8 @@ collections:
     label_singular: 动态
     folder: src/content/updates
     path: "{{slug}}/index"
-    slug: "{{fields._slug}}"
+    slug:
+      editable: true
     extension: md
     format: frontmatter
     media_folder: /public/images/updates
