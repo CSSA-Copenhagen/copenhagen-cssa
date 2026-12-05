@@ -4,6 +4,8 @@ name: Trigger R2 backup
 # CSSA-Copenhagen/r2-backup repository to back up the R2 bucket.
 # Authenticates as the organization's GitHub App, so the trigger does not
 # depend on a personal account. Skipped until the App variable is set.
+# Only deployments created by Vercel count: a workflow, including one in a
+# fork's pull request, can create a deployment named Production as well.
 on:
   deployment_status:
 
@@ -14,6 +16,7 @@ jobs:
     if: >-
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'Production' &&
+      github.event.deployment.creator.login == 'vercel[bot]' &&
       vars.R2_BACKUP_APP_CLIENT_ID != ''
     runs-on: ubuntu-latest
     steps:
