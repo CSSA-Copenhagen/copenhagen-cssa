@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   agentRules: false,
   turbopack: { root: process.cwd() },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "static.cssa.dk", pathname: "/images/**" }],
+    remotePatterns: [{ protocol: "https", hostname: "static.cssa.dk", pathname: "/**" }],
   },
   async redirects() {
     return [
