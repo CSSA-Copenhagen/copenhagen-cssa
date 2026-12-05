@@ -3,8 +3,8 @@ import type { Locale } from "@/i18n/config";
 import { readCollection, requireFields } from "@/lib/markdown";
 
 /**
- * Events are Markdown files in src/content/events/<slug>/: zh.md, en.md and da.md.
- * zh.md also holds the shared fields (status, dates, images, links). See docs/content-guide.md.
+ * Events are Markdown files in src/content/events/<slug>/: index.zh.md, index.en.md and index.da.md.
+ * index.zh.md also holds the shared fields (status, dates, images, links). See docs/content-guide.md.
  */
 const translatedFields = ["title", "category", "date", "location", "summary"] as const;
 
@@ -23,7 +23,7 @@ export const events: AssociationEvent[] = readCollection("events")
       const file = files[locale];
       if (!file) continue;
       requireFields(file, translatedFields);
-      // Fields left out of en.md / da.md keep the Chinese value, as before.
+      // Fields left out of index.en.md / index.da.md keep the Chinese value, as before.
       const fields = [...translatedFields, "schedule"].filter((key) => key in file.data);
       translations[locale] = {
         ...Object.fromEntries(fields.map((key) => [key, file.data[key]])),

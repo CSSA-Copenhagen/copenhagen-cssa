@@ -24,5 +24,5 @@ export const cooperation = {
 };
 
 export const social = {
-  xiaohongshuImage: "/images/xiaohongshu-qr.png",
+  xiaohongshuImage: "https://static.cssa.dk/images/xiaohongshu-qr.png",
 };

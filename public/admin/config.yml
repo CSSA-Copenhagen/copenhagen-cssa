@@ -1,0 +1,203 @@
+# Sveltia CMS: https://sveltiacms.app/
+# Edits Markdown in src/content/<collection>/<slug>/index.<locale>.md. Field rules: docs/content-guide.md.
+
+backend:
+  name: github
+  repo: CSSA-Copenhagen/copenhagen-cssa
+  branch: main
+  # Sign in through Sveltia CMS Additions (https://sveltiacms.app/en/docs/additions),
+  # deployed as a Cloudflare Worker. Accounts, roles and shared credentials are
+  # managed on its Administration page.
+  auth_type: additions
+  base_url: https://cms.cssa.dk
+
+# Slugs become folder names and URLs. Keep them ASCII so Chinese titles do not
+# end up in paths; editors should still type a short English slug by hand.
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Do not write empty optional fields such as `schedule: []` or `coverTitle: ""`.
+# The pages would render empty sections, and an empty translation would hide
+# the Chinese fallback.
+output:
+  omit_empty_optional_fields: true
+
+media_folder: public/images
+public_folder: /images
+
+# Uploads go to the Cloudflare R2 bucket served at https://static.cssa.dk.
+# The Secret Access Key is not stored here; an admin enters it once in the
+# Additions Administration page and it is shared with all editors.
+# The media library opens the bucket root. Sveltia CMS roles cannot limit
+# editors to certain folders, so R2 bucket lock rules keep the site's core
+# assets (logo, QR codes, home page video and poster) from being deleted or
+# overwritten. Other uploads are not locked.
+media_libraries:
+  # Convert photos to WebP (max 2048 px wide) before upload, then reject files
+  # still larger than 3 MB (3 * 1024 * 1024 bytes). The size is checked after
+  # the conversion, so large phone photos can be uploaded directly.
+  all:
+    max_file_size: 3145728
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+  cloudflare_r2:
+    label: Cloudflare R2
+    access_key_id: f08d608d68b4fd0507a942899ae1ca85
+    bucket: image
+    account_id: 60cbfd51773bfcc831487aeef7aebd64
+    public_url: https://static.cssa.dk
+    default: true
+
+i18n:
+  structure: multiple_files
+  locales: [zh, en, da]
+  default_locale: zh
+
+collections:
+  - name: events
+    label: 活动
+    label_singular: 活动
+    folder: src/content/events
+    path: "{{slug}}/index"
+    slug:
+      editable: true
+      hint: 文件夹名和网址，如 spring-festival-2027
+      pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "只能用小写英文字母、数字和短横线"]
+    extension: md
+    format: frontmatter
+    media_folder: /public/images/events
+    public_folder: /images/events
+    i18n: true
+    summary: "{{number}} {{title}}"
+    sortable_fields: [number, publishedAt, title]
+    fields:
+      - { name: title, label: 标题, widget: string, i18n: true }
+      - { name: category, label: 分类, widget: string, i18n: true }
+      - { name: summary, label: 摘要, widget: text, i18n: true }
+      - { name: date, label: 举办时间（显示用）, widget: string, i18n: true }
+      - { name: location, label: 地点, widget: string, i18n: true }
+      - name: status
+        label: 状态
+        widget: select
+        options:
+          - { label: 近期, value: upcoming }
+          - { label: 往期, value: past }
+        i18n: false
+      - name: number
+        label: 编号
+        widget: string
+        pattern: ['^\d{2}$', "两位数字，如 04"]
+        i18n: false
+      - name: publishedAt
+        label: 文章发布日期
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        required: false
+        i18n: false
+      - name: startDate
+        label: 开始时间（结构化数据）
+        hint: 如 2026-09-19T15:30:00+02:00；只知道日期时写 2026-09-17；时间不明确时不填。
+        widget: string
+        required: false
+        i18n: false
+      - name: endDate
+        label: 结束时间（结构化数据）
+        widget: string
+        required: false
+        i18n: false
+      - name: image
+        label: 封面图
+        widget: image
+        required: false
+        i18n: false
+      - name: registrationUrl
+        label: 报名链接
+        widget: string
+        required: false
+        pattern: ["^https://", "以 https:// 开头"]
+        i18n: false
+      - name: sourceUrl
+        label: 原文链接
+        widget: string
+        required: false
+        pattern: ["^https?://", "以 https:// 开头"]
+        i18n: false
+      - name: schedule
+        label: 活动安排
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { name: time, label: 时间, widget: string, i18n: true }
+          - { name: description, label: 说明, widget: string, i18n: true }
+      - name: gallery
+        label: 图片
+        widget: list
+        required: false
+        i18n: false
+        fields:
+          - name: src
+            label: 图片
+            widget: image
+          - { name: width, label: 宽, widget: number, value_type: int }
+          - { name: height, label: 高, widget: number, value_type: int }
+      - name: galleryIsChinese
+        label: 图片为中文素材
+        widget: boolean
+        required: false
+        i18n: false
+      - { name: body, label: 正文, widget: markdown, i18n: true }
+
+  - name: updates
+    label: 学联动态
+    label_singular: 动态
+    folder: src/content/updates
+    path: "{{slug}}/index"
+    slug:
+      editable: true
+      hint: 文件夹名和网址，如 spring-festival-2027
+      pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "只能用小写英文字母、数字和短横线"]
+    extension: md
+    format: frontmatter
+    media_folder: /public/images/updates
+    public_folder: /images/updates
+    i18n: true
+    summary: "{{publishedAt}} {{title}}"
+    sortable_fields: [publishedAt, title]
+    fields:
+      - { name: title, label: 标题, widget: string, i18n: true }
+      - { name: summary, label: 摘要, widget: text, i18n: true }
+      - name: coverTitle
+        label: 封面文字（招新卡片）
+        widget: string
+        required: false
+        i18n: true
+      - name: publishedAt
+        label: 发布日期
+        hint: 招新动态与 src/content/join.ts 的 recruitment.publishedAt 保持一致。
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        i18n: false
+      - name: image
+        label: 图片
+        widget: image
+        i18n: false
+      - name: imageShape
+        label: 图片样式
+        widget: select
+        options:
+          - { label: 竖版海报, value: portrait }
+          - { label: 横图, value: landscape }
+          - { label: 招新卡片, value: recruitment }
+        i18n: false
+      - name: href
+        label: 链接
+        hint: 站内路径如 /join，或 https:// 开头的原文地址。
+        widget: string
+        i18n: false

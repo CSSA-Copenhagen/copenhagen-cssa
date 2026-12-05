@@ -7,19 +7,19 @@ location: 哥本哈根 · 新生与 Buddy 分组交流
 status: past
 number: "03"
 publishedAt: 2026-08-09
-image: /images/events/buddy-program.webp
+image: https://static.cssa.dk/images/events/buddy-program.webp
 sourceUrl: https://mp.weixin.qq.com/s/93ian0oFvSGJOWSN_pz-ig
 gallery:
-  - src: /images/events/buddy-introduction.webp
+  - src: https://static.cssa.dk/images/events/buddy-introduction.webp
     width: 1080
     height: 720
-  - src: /images/events/buddy-participants.png
+  - src: https://static.cssa.dk/images/events/buddy-participants.png
     width: 1080
     height: 720
-  - src: /images/events/buddy-timeline.webp
+  - src: https://static.cssa.dk/images/events/buddy-timeline.webp
     width: 1080
     height: 720
-  - src: /images/events/buddy-registration.webp
+  - src: https://static.cssa.dk/images/events/buddy-registration.webp
     width: 1024
     height: 1536
 galleryIsChinese: true

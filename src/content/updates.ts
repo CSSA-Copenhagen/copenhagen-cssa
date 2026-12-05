@@ -14,7 +14,8 @@ type AssociationUpdate = {
 };
 
 /**
- * News updates (学联动态) are Markdown files in src/content/updates/<id>/: zh.md, en.md and da.md.
+ * News updates (学联动态) are Markdown files in src/content/updates/<id>/: index.zh.md, index.en.md
+ * and index.da.md.
  * Only the YAML header is used. See docs/content-guide.md.
  */
 const imageShapes = ["portrait", "landscape", "recruitment"];

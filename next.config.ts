@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   agentRules: false,
   turbopack: { root: process.cwd() },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "static.cssa.dk", pathname: "/**" }],
+  },
   async redirects() {
     return [
       { source: "/", destination: "/zh", permanent: false },
@@ -15,6 +18,10 @@ const nextConfig: NextConfig = {
       },
       { source: "/events/:slug", destination: "/zh/events/:slug", permanent: false },
     ];
+  },
+  async rewrites() {
+    // Sveltia CMS admin page in public/admin/.
+    return [{ source: "/admin", destination: "/admin/index.html" }];
   },
 };
 

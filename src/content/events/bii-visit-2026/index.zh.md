@@ -8,10 +8,10 @@ status: past
 number: "01"
 publishedAt: 2026-09-18
 startDate: 2026-09-17
-image: /images/events/bii-visit.webp
+image: https://static.cssa.dk/images/events/bii-visit.webp
 sourceUrl: https://mp.weixin.qq.com/s/qJETraKCv3fzq681YM8yZA
 gallery:
-  - src: /images/events/bii-discussion.webp
+  - src: https://static.cssa.dk/images/events/bii-discussion.webp
     width: 1080
     height: 810
 ---
