@@ -2,6 +2,8 @@ name: Trigger R2 backup
 
 # After each successful Vercel production deployment, ask the
 # CSSA-Copenhagen/r2-backup repository to back up the R2 bucket.
+# Authenticates as the organization's GitHub App, so the trigger does not
+# depend on a personal account. Skipped until the App variable is set.
 on:
   deployment_status:
 
@@ -11,18 +13,24 @@ jobs:
   dispatch:
     if: >-
       github.event.deployment_status.state == 'success' &&
-      github.event.deployment.environment == 'Production'
+      github.event.deployment.environment == 'Production' &&
+      vars.R2_BACKUP_APP_CLIENT_ID != ''
     runs-on: ubuntu-latest
     steps:
+      - name: Create App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.R2_BACKUP_APP_CLIENT_ID }}
+          private-key: ${{ secrets.R2_BACKUP_APP_PRIVATE_KEY }}
+          owner: CSSA-Copenhagen
+          repositories: r2-backup
+          permission-contents: write
+
       - name: Send repository_dispatch
         env:
-          GH_TOKEN: ${{ secrets.R2_BACKUP_DISPATCH_TOKEN }}
-        # Skips without failing until the secret is set.
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "R2_BACKUP_DISPATCH_TOKEN is not set; skipping."
-            exit 0
-          fi
           gh api repos/CSSA-Copenhagen/r2-backup/dispatches \
             --method POST \
             -f event_type=site-deployed
