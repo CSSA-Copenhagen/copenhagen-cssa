@@ -11,6 +11,18 @@ backend:
   auth_type: additions
   base_url: https://cms.cssa.dk
 
+# Slugs become folder names and URLs. Keep them ASCII so Chinese titles do not
+# end up in paths; editors should still type a short English slug by hand.
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Do not write empty optional fields such as `schedule: []` or `coverTitle: ""`.
+# The pages would render empty sections, and an empty translation would hide
+# the Chinese fallback.
+output:
+  omit_empty_optional_fields: true
+
 media_folder: public/images
 public_folder: /images
 
@@ -18,9 +30,16 @@ public_folder: /images
 # The Secret Access Key is not stored here; an admin enters it once in the
 # Additions Administration page and it is shared with all editors.
 media_libraries:
-  # Reject uploads larger than 3 MB (3 * 1024 * 1024 bytes).
+  # Convert photos to WebP (max 2048 px wide) before upload, then reject files
+  # still larger than 3 MB (3 * 1024 * 1024 bytes). The size is checked after
+  # the conversion, so large phone photos can be uploaded directly.
   all:
     max_file_size: 3145728
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
   cloudflare_r2:
     label: Cloudflare R2
     access_key_id: f08d608d68b4fd0507a942899ae1ca85

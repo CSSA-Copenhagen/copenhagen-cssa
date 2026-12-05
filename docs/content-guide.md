@@ -120,8 +120,8 @@ href: https://mp.weixin.qq.com/s/实际文章链接
 - 打开网站的 `/admin`（本地为 <http://127.0.0.1:3000/admin>）。
 - 登录方式一：使用 [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions) 账号登录（服务部署在 Cloudflare Worker `https://cms.cssa.dk`，即 `config.yml` 中的 `base_url`）。成员账号由管理员在 Additions 的 Administration 页面创建并分配角色（管理员、编辑、只读），成员无需 GitHub 账号，也不用填写令牌或密钥。保存后通过 Additions 的 GitHub App 提交到 `config.yml` 中 `backend` 设定的仓库与分支，触发重新部署。
 - 登录方式二：本地运行 `npm run dev` 后，用 Chrome 或 Edge 打开后台，选择 Work with Local Repository 并选中项目文件夹，修改直接写入本地文件，由维护者检查和提交。
-- 新建条目时填写的 slug 就是文件夹名和网址，使用小写英文字母、数字和短横线。英语、丹麦语可在编辑页关闭，关闭后不生成对应文件，页面显示中文原文。
-- 后台上传的图片默认直接存入 Cloudflare R2 存储桶（`config.yml` 的 `media_libraries.cloudflare_r2`），素材库打开的是存储桶根目录，可浏览全部文件；上传时请选择或进入对应目录（活动图片放 `images/events/`，动态图片放 `images/updates/`），内容中写入 `https://static.cssa.dk/...` 完整地址。单个文件不能超过 3MB（`media_libraries.all.max_file_size`），超过时后台会拒绝上传，请先压缩。R2 的 Secret Access Key 由管理员在 Additions 的 Administration 页面填写一次，所有成员共用，不写入仓库；存储桶的 CORS 需允许网站域名（及本地 `http://127.0.0.1:3000`）使用 `GET`、`PUT`、`DELETE`、`HEAD`。图片来源仍需在 `docs/content-sources.md` 或 `docs/assets.md` 记录。
+- 新建条目时填写的 slug 就是文件夹名和网址，使用小写英文字母、数字和短横线，请手动填写英文 slug。`config.yml` 的 `slug.encoding: ascii` 会去掉非 ASCII 字符，自动生成的 slug 不会包含中文，但中文标题可能生成空的或不达意的 slug。未填写的可选字段不会写入文件（`output.omit_empty_optional_fields`）。英语、丹麦语可在编辑页关闭，关闭后不生成对应文件，页面显示中文原文。
+- 后台上传的图片默认直接存入 Cloudflare R2 存储桶（`config.yml` 的 `media_libraries.cloudflare_r2`），素材库打开的是存储桶根目录，可浏览全部文件；上传时请选择或进入对应目录（活动图片放 `images/events/`，动态图片放 `images/updates/`），内容中写入 `https://static.cssa.dk/...` 完整地址。上传时图片会自动转为 WebP（宽度不超过 2048 像素，`media_libraries.all.transformations`），转换后仍超过 3MB（`media_libraries.all.max_file_size`）时后台会拒绝上传。R2 的 Secret Access Key 由管理员在 Additions 的 Administration 页面填写一次，所有成员共用，不写入仓库；存储桶的 CORS 需允许网站域名（及本地 `http://127.0.0.1:3000`）使用 `GET`、`PUT`、`DELETE`、`HEAD`。图片来源仍需在 `docs/content-sources.md` 或 `docs/assets.md` 记录。
 - 后台保存时会重写 YAML，文件中的注释不保留。
 
 ## 联系方式与二维码
