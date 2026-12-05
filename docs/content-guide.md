@@ -125,7 +125,7 @@ href: https://mp.weixin.qq.com/s/实际文章链接
 - 后台角色（管理员、编辑、只读）作用于整个后台，不能把编辑限制在某个目录，所有成员共用同一把 R2 密钥。因此存储桶 `image` 用 R2 锁定规则（Bucket lock）防止误删，对任何密钥都生效：
   - 永久锁定 `images/cssa-logo.jpg`、`images/nyhavn-poster.jpg`、`images/wechat-official-qr.png`、`images/wechat-qr.webp`、`images/xiaohongshu-qr.png` 和首页视频 `videos/nyhavn.mp4`，不能删除或覆盖。需要更换时，上传一个新文件名，再改内容里的地址，不用解锁；新增核心素材时由管理员在 Cloudflare 控制台补一条规则。
   - 普通上传不加锁，传错的文件（比如含个人信息或未经同意的照片）可以立即删除。
-- 备份：核心素材在 `public/images/`、`public/videos/` 有本地副本，应与存储桶保持一致；后台上传的文件只在 R2 中，管理员应定期把存储桶同步到本地或另一个存储桶，例如 `rclone sync r2:image ./r2-backup`（需先用 `rclone config` 配置 R2）。
+- 备份：核心素材在 `public/images/`、`public/videos/` 有本地副本，应与存储桶保持一致。整个存储桶由私有仓库 `CSSA-Copenhagen/r2-backup` 自动备份，每天一次，网站每次正式部署成功后也会备份一次（本仓库的 `.github/workflows/r2-backup.yml`）。备份只增不删，R2 中删除的文件仍留在备份里；恢复方法见该仓库的 README。
 - 后台保存时会重写 YAML，文件中的注释不保留。
 
 ## 联系方式与二维码
