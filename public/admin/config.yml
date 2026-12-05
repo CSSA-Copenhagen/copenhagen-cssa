@@ -65,6 +65,8 @@ collections:
     path: "{{slug}}/index"
     slug:
       editable: true
+      hint: 文件夹名和网址，如 spring-festival-2027
+      pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "只能用小写英文字母、数字和短横线"]
     extension: md
     format: frontmatter
     media_folder: /public/images/events
@@ -158,6 +160,8 @@ collections:
     path: "{{slug}}/index"
     slug:
       editable: true
+      hint: 文件夹名和网址，如 spring-festival-2027
+      pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "只能用小写英文字母、数字和短横线"]
     extension: md
     format: frontmatter
     media_folder: /public/images/updates

@@ -56,13 +56,21 @@ const markdown = new Marked({
   },
 });
 
+/** The CMS can save a field left empty as "", null or []; these count as not filled in. */
+function isFilled(value: unknown) {
+  return value !== "" && value !== null && !(Array.isArray(value) && value.length === 0);
+}
+
 function readFile(file: string): MarkdownFile {
   const source = fs.readFileSync(file, "utf8");
   const match = header.exec(source);
   const data: unknown = match ? parse(match[1]) : {};
   return {
     file: path.relative(process.cwd(), file),
-    data: data && typeof data === "object" ? (data as Record<string, unknown>) : {},
+    data:
+      data && typeof data === "object"
+        ? Object.fromEntries(Object.entries(data).filter(([, value]) => isFilled(value)))
+        : {},
     html: markdown.parse(match ? source.slice(match[0].length) : source, { async: false }),
   };
 }
