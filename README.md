@@ -44,7 +44,7 @@ src/
   i18n/                 语言配置、路由工具与三语文案
   types/                内容类型
 public/
-  images/               本地图片
-  videos/               首屏动态视频
+  images/               图片本地备份（站点引用 static.cssa.dk）
+  videos/               首屏视频本地备份
 docs/                   内容维护与部署说明
 ```

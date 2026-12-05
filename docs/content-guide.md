@@ -12,11 +12,11 @@
 | 社群管理员、外联部合作微信、小红书二维码 | `src/content/contact.ts`                                               |
 | 招新条件、流程、部门要求与报名表         | `src/content/join.ts`                                                  |
 | 三语首页标题、导航与栏目文案             | `src/i18n/dictionaries/zh.ts`、`en.ts`、`da.ts`                        |
-| 往期活动照片                             | `src/content/memories.ts`、`public/images/memories/`                   |
+| 往期活动照片                             | `src/content/memories.ts`、存储桶 `images/memories/`                   |
 | 颜色、字号、间距与响应式规则             | `src/app/globals.css`                                                  |
 | 网站文字标识                             | `src/components/layout/brand.tsx`                                      |
 
-图片放在 `public/images/`，内容里写 `/images/文件名.jpg`，省略 `public`。优先使用本地图片，避免外部图片变更、失效或未经授权。
+图片和视频存放在存储桶 `static.cssa.dk`，分别上传到 `images/`、`videos/` 目录，内容里写完整地址，如 `https://static.cssa.dk/images/文件名.jpg`。`next.config.ts` 的 `images.remotePatterns` 只允许该域名的 `/images/` 路径；不使用其他外部图片，避免变更、失效或未经授权。
 
 活动和学联动态用 Markdown 文件维护，写法见下方「填写活动」与「招新与学联动态」，也可以在「内容管理后台」中编辑；关于学联的详细介绍在 `src/content/association.ts` 维护。
 
@@ -31,7 +31,7 @@ export const team: TeamMember[] = [
     name: "实际姓名",
     role: "实际职务",
     university: "实际学校 / 专业",
-    photo: "/images/member-1.jpg",
+    photo: "https://static.cssa.dk/images/member-1.jpg",
   },
 ];
 ```
@@ -54,7 +54,7 @@ location: 实际地点
 status: upcoming
 number: "04"
 publishedAt: 2026-10-01
-image: /images/your-event.jpg
+image: https://static.cssa.dk/images/your-event.jpg
 sourceUrl: https://mp.weixin.qq.com/s/实际文章链接
 ---
 
@@ -84,7 +84,7 @@ schedule:
 - time: 15:30–15:55
   description: 入场签到
   gallery:
-- src: /images/events/your-photo.webp
+- src: https://static.cssa.dk/images/events/your-photo.webp
   width: 1080
   height: 720
 ```
@@ -102,7 +102,7 @@ schedule:
 title: 哥哈学联祝您中秋快乐！
 summary: 一两句摘要。
 publishedAt: 2026-09-25
-image: /images/updates/mid-autumn-2026.webp
+image: https://static.cssa.dk/images/updates/mid-autumn-2026.webp
 imageShape: portrait
 href: https://mp.weixin.qq.com/s/实际文章链接
 ---
@@ -121,7 +121,7 @@ href: https://mp.weixin.qq.com/s/实际文章链接
 - 登录方式一：选择 GitHub 登录并输入 GitHub 个人访问令牌（fine-grained token，仅授权本仓库，权限 Contents 读写）。保存后直接提交到 `config.yml` 中 `backend` 设定的仓库与分支，触发重新部署。
 - 登录方式二：本地运行 `npm run dev` 后，用 Chrome 或 Edge 打开后台，选择 Work with Local Repository 并选中项目文件夹，修改直接写入本地文件，由维护者检查和提交。
 - 新建条目时填写的 slug 就是文件夹名和网址，使用小写英文字母、数字和短横线。英语、丹麦语可在编辑页关闭，关闭后不生成对应文件，页面显示中文原文。
-- 上传的图片分别存入 `public/images/events/` 与 `public/images/updates/`，仍需在 `docs/content-sources.md` 或 `docs/assets.md` 记录来源。
+- 后台上传的图片默认直接存入 Cloudflare R2 存储桶（`config.yml` 的 `media_libraries.cloudflare_r2`），素材库打开的是存储桶根目录，可浏览全部文件；上传时请选择或进入对应目录（活动图片放 `images/events/`，动态图片放 `images/updates/`），内容中写入 `https://static.cssa.dk/...` 完整地址。单个文件不能超过 3MB（`media_libraries.all.max_file_size`），超过时后台会拒绝上传，请先压缩。首次上传时后台会要求输入 R2 的 Secret Access Key，只保存在当前浏览器中，不写入仓库；存储桶的 CORS 需允许网站域名（及本地 `http://127.0.0.1:3000`）使用 `GET`、`PUT`、`DELETE`、`HEAD`。图片来源仍需在 `docs/content-sources.md` 或 `docs/assets.md` 记录。
 - 后台保存时会重写 YAML，文件中的注释不保留。
 
 ## 联系方式与二维码
@@ -134,7 +134,7 @@ href: https://mp.weixin.qq.com/s/实际文章链接
 
 ## 首屏影像
 
-首屏与整体设计已定版，未经用户明确要求不替换。当前使用本地 `public/videos/nyhavn.mp4` 与 `public/images/nyhavn-poster.jpg`。如用户明确要求替换成学联自有影像，再同步更新 `site.hero` 的出处。视频建议静音、约 10 秒、H.264 MP4，使用匹配的静态封面。
+首屏与整体设计已定版，未经用户明确要求不替换。当前使用存储桶中的 `https://static.cssa.dk/videos/nyhavn.mp4` 与 `https://static.cssa.dk/images/nyhavn-poster.jpg`。如用户明确要求替换成学联自有影像，再同步更新 `site.hero` 的出处。视频建议静音、约 10 秒、H.264 MP4，使用匹配的静态封面。
 
 ## 语言与部门
 

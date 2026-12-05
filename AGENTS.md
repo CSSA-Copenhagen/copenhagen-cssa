@@ -35,7 +35,7 @@ npm run check      # format:check + lint + typecheck + build，CI 同样执行�
 | `src/i18n/`                        | `config.ts` 语言列表与 `localePath()`；`dictionaries/zh.ts` 定义 `Dictionary` 类型，`en.ts`、`da.ts` 必须符合该类型 |
 | `src/lib/`                         | 活动排序与日期格式化、SEO 工具（`absoluteUrl`、hreflang）、首屏视频                                                 |
 | `src/types/content.ts`             | 活动、成员、指南章节等内容类型                                                                                      |
-| `public/images/`、`public/videos/` | 本地素材，内容中引用为 `/images/...`，不写 `public`                                                                 |
+| `public/images/`、`public/videos/` | 素材本地备份；站点引用存储桶 `https://static.cssa.dk/images/...`、`/videos/...`                                     |
 | `docs/`                            | `content-guide.md` 内容维护、`content-sources.md` 资料来源、`assets.md` 素材授权、`deployment.md` 部署              |
 
 `next.config.ts` 把 `/` 和无语言前缀的栏目路径重定向到 `/zh`。
@@ -47,5 +47,5 @@ npm run check      # format:check + lint + typecheck + build，CI 同样执行�
 - 导入使用 `@/` 别名（指向 `src/`）。格式遵循 `.prettierrc.json`：100 列、双引号、分号、尾逗号。
 - 三语文案改动要同时改 `zh.ts`、`en.ts`、`da.ts`；内容对象中的英语、丹麦语放在 `translations.en`、`translations.da` 或 `zh`/`en`/`da` 字段，没有译文时保留中文原文，不自行编造。
 - 活动按 `publishedAt` 从新到旧排序；`date` 是显示用的举办时间，`startDate`/`endDate` 只用于结构化数据。未确认的时区、日期不推断。
-- 新增或替换图片、视频时，在 `docs/content-sources.md` 或 `docs/assets.md` 记录来源；不使用外链图片。
+- 新增或替换图片、视频时，在 `docs/content-sources.md` 或 `docs/assets.md` 记录来源；图片、视频上传到存储桶 `static.cssa.dk`，内容中写完整地址，不使用其他外链图片。
 - 内容字段与录入规则的细节以 `docs/content-guide.md` 为准，修改相关规则时同步更新该文档。

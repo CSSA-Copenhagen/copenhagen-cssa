@@ -16,7 +16,7 @@ number: "02"
 publishedAt: 2026-09-12
 startDate: 2026-09-19T15:30:00+02:00
 endDate: 2026-09-19T20:00:00+02:00
-image: /images/nyhavn-poster.jpg
+image: https://static.cssa.dk/images/nyhavn-poster.jpg
 sourceUrl: https://mp.weixin.qq.com/s/mfYwQTi1N3d2NH9PsFykZw
 ---
 

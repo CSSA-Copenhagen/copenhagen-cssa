@@ -12,6 +12,20 @@ backend:
 media_folder: public/images
 public_folder: /images
 
+# Uploads go to the Cloudflare R2 bucket served at https://static.cssa.dk.
+# The Secret Access Key is not stored here; the CMS asks for it on first upload.
+media_libraries:
+  # Reject uploads larger than 3 MB (3 * 1024 * 1024 bytes).
+  all:
+    max_file_size: 3145728
+  cloudflare_r2:
+    label: Cloudflare R2
+    access_key_id: f08d608d68b4fd0507a942899ae1ca85
+    bucket: image
+    account_id: 60cbfd51773bfcc831487aeef7aebd64
+    public_url: https://static.cssa.dk
+    default: true
+
 i18n:
   structure: multiple_files
   locales: [zh, en, da]
@@ -68,7 +82,11 @@ collections:
         widget: string
         required: false
         i18n: false
-      - { name: image, label: 封面图, widget: image, required: false, i18n: false }
+      - name: image
+        label: 封面图
+        widget: image
+        required: false
+        i18n: false
       - name: registrationUrl
         label: 报名链接
         widget: string
@@ -95,7 +113,9 @@ collections:
         required: false
         i18n: false
         fields:
-          - { name: src, label: 图片, widget: image }
+          - name: src
+            label: 图片
+            widget: image
           - { name: width, label: 宽, widget: number, value_type: int }
           - { name: height, label: 高, widget: number, value_type: int }
       - name: galleryIsChinese
@@ -134,7 +154,10 @@ collections:
         time_format: false
         format: YYYY-MM-DD
         i18n: false
-      - { name: image, label: 图片, widget: image, i18n: false }
+      - name: image
+        label: 图片
+        widget: image
+        i18n: false
       - name: imageShape
         label: 图片样式
         widget: select
