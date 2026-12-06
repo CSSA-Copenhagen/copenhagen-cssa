@@ -57,6 +57,58 @@ i18n:
   locales: [zh, en, da]
   default_locale: zh
 
+# Quick translation through AIHubMix (https://aihubmix.com), an OpenAI-compatible
+# gateway. Requests go from the browser straight to AIHubMix, whose CORS allows
+# https://cms.cssa.dk. The key is not stored here: an admin enters it once in
+# the Additions Administration page and it is shared with all editors. The key
+# is saved under this provider's `name` and URL origin, so renaming it or
+# changing the host means entering the key again.
+# The models match the model scope of the AIHubMix key; the first one is the
+# default. Translation needs no deep thinking, so it is turned off for every
+# model: GPT-6 Luna gets `reasoning_effort: none` from the CMS, Claude uses the
+# Messages API where the CMS sends `thinking: disabled`, and the other models
+# get `thinking: disabled` through `modelOptions`. Max output tokens follow the
+# AIHubMix model catalog (https://aihubmix.com/api/v1/models).
+ai_providers:
+  - vendor: customendpoint
+    name: AIHubMix
+    apiType: chat-completions
+    url: https://aihubmix.com/v1/chat/completions
+    apiKey: ${input:apiKey}
+    models:
+      - id: gpt-6-luna
+        name: GPT-6 Luna
+        maxOutputTokens: 128000
+        supportsReasoningEffort: [none, low, medium, high, xhigh, max]
+      - id: claude-haiku-5-5
+        name: Claude Haiku 5.5
+        apiType: messages
+        url: https://aihubmix.com/v1/messages
+        requestHeaders:
+          anthropic-version: "2023-06-01"
+        maxOutputTokens: 128000
+        thinking: true
+      - id: mimo-v2.6-flash
+        name: MiMo V2.6 Flash
+        maxOutputTokens: 131072
+        modelOptions:
+          thinking: { type: disabled }
+      - id: mimo-v2.6-pro
+        name: MiMo V2.6 Pro
+        maxOutputTokens: 131072
+        modelOptions:
+          thinking: { type: disabled }
+      - id: deepseek-v4.1-flash
+        name: DeepSeek V4.1 Flash
+        maxOutputTokens: 384000
+        modelOptions:
+          thinking: { type: disabled }
+      - id: glm-5.3-flash
+        name: GLM 5.3 Flash
+        maxOutputTokens: 131072
+        modelOptions:
+          thinking: { type: disabled }
+
 collections:
   - name: events
     label: 活动
