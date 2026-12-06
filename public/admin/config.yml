@@ -60,7 +60,9 @@ i18n:
 # Quick translation through AIHubMix (https://aihubmix.com), an OpenAI-compatible
 # gateway. Requests go from the browser straight to AIHubMix, whose CORS allows
 # https://cms.cssa.dk. The key is not stored here: an admin enters it once in
-# the Additions Administration page and it is shared with all editors. The key
+# the Additions Administration page and it is shared with all editors. Additions
+# 1.3.1 rejects the service ID of a custom provider, so the Worker repository
+# CSSA-Copenhagen/sveltia-cms patches that rule (scripts/patch-additions.js). The key
 # is saved under this provider's `name` and URL origin, so renaming it or
 # changing the host means entering the key again.
 # The models match the model scope of the AIHubMix key; the first one is the

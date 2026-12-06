@@ -126,7 +126,7 @@ href: https://mp.weixin.qq.com/s/实际文章链接
   - 永久锁定 `images/cssa-logo.jpg`、`images/nyhavn-poster.jpg`、`images/wechat-official-qr.png`、`images/wechat-qr.webp`、`images/xiaohongshu-qr.png` 和首页视频 `videos/nyhavn.mp4`，不能删除或覆盖。需要更换时，上传一个新文件名，再改内容里的地址，不用解锁；新增核心素材时由管理员在 Cloudflare 控制台补一条规则。
   - 普通上传不加锁，传错的文件（比如含个人信息或未经同意的照片）可以立即删除。
 - 备份：核心素材在 `public/images/`、`public/videos/` 有本地副本，应与存储桶保持一致。整个存储桶由私有仓库 `CSSA-Copenhagen/r2-backup` 自动备份，每天一次，网站每次正式部署成功后也会备份一次（本仓库的 `.github/workflows/r2-backup.yml`）。备份只增不删，R2 中删除的文件仍留在备份里；恢复方法见该仓库的 README。
-- 快速翻译通过 [AIHubMix](https://aihubmix.com) 调用模型（`config.yml` 的 `ai_providers`，请求从浏览器直接发往 `https://aihubmix.com`），可选 GPT-6 Luna（默认）、Claude Haiku 5.5、MiMo V2.6 Flash、MiMo V2.6 Pro、DeepSeek V4.1 Flash、GLM 5.3 Flash，与 AIHubMix 密钥的模型范围一致；增减模型时两边同步修改。翻译时各模型均关闭深度思考。AIHubMix API Key 由管理员在 Additions 的 Administration 页面填写一次，所有成员共用，不写入仓库；成员只需在后台设置的翻译服务中选择模型。共用密钥会下发到每位成员的浏览器，建议在 AIHubMix 为它设置额度上限。密钥按 `ai_providers` 中的 `name` 和接口域名保存，改动这两项后需重新填写。
+- 快速翻译通过 [AIHubMix](https://aihubmix.com) 调用模型（`config.yml` 的 `ai_providers`，请求从浏览器直接发往 `https://aihubmix.com`），可选 GPT-6 Luna（默认）、Claude Haiku 5.5、MiMo V2.6 Flash、MiMo V2.6 Pro、DeepSeek V4.1 Flash、GLM 5.3 Flash，与 AIHubMix 密钥的模型范围一致；增减模型时两边同步修改。翻译时各模型均关闭深度思考。AIHubMix API Key 由管理员在 Additions 的 Administration 页面填写一次，所有成员共用，不写入仓库（Additions 1.3.1 不接受自定义服务的 ID，Worker 仓库 `CSSA-Copenhagen/sveltia-cms` 用 `scripts/patch-additions.js` 放宽了这条校验；Additions 升级后补丁失效时部署会中止，需检查新版本是否已支持）；成员只需在后台设置的翻译服务中选择模型。共用密钥会下发到每位成员的浏览器，建议在 AIHubMix 为它设置额度上限。密钥按 `ai_providers` 中的 `name` 和接口域名保存，改动这两项后需重新填写。
 - 后台保存时会重写 YAML，文件中的注释不保留。
 
 ## 联系方式与二维码
